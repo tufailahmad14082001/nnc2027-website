@@ -278,6 +278,15 @@
   .log-list li,.msg-list li{background:#fff;border:1px solid var(--line,#d7dee8);border-radius:10px;padding:12px 14px}
   .log-list .t,.msg-list .t{color:var(--muted,#5b6b7c);font-size:.85rem}
   .shot-view img{max-width:100%;border:1px solid var(--line,#d7dee8);border-radius:12px}
+  /* ---- In-page confirm box (replaces native confirm(), which some browsers auto-dismiss) ---- */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(11,42,74,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+  .modal-card{background:#fff;border-radius:14px;border-top:6px solid #b3261e;max-width:440px;width:100%;padding:24px;box-shadow:0 12px 40px rgba(11,42,74,.35)}
+  .modal-card h3{margin:0 0 10px;color:var(--navy,#0b2a4a);font-size:1.2rem}
+  .modal-card p{margin:0 0 20px;color:#33475c;line-height:1.55}
+  .modal-input{width:100%;padding:12px 14px;border:1px solid var(--line,#d7dee8);border-radius:10px;font:inherit;background:#fff;margin:4px 0 14px;min-height:48px}
+  .modal-err{color:#b3261e;font-weight:700;margin:0 0 14px}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-actions .btn{flex:1 1 auto;min-height:48px;text-align:center}
 
   /* ---- Mobile-first fixes: phones (<=480px) & tablets (<=768px) ---- */
   html{-webkit-text-size-adjust:100%}
@@ -343,6 +352,9 @@
     .admin-row input,.admin-row select{width:100%}
     .admin-row .btn{width:100%}
     .qr-box{max-width:260px}
+    .modal-card{padding:20px}
+    .modal-actions{flex-direction:column}
+    .modal-actions .btn{width:100%}
   }
 </style>
 </head>
@@ -1090,6 +1102,19 @@
       </div>
     </div>
   </div>
+  <div class="modal-backdrop" id="deleteModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <h3 id="deleteModalTitle">Delete this registration?</h3>
+      <p>Delete this registration permanently? This cannot be undone. The transaction ID and mobile number will be freed for a new registration.</p>
+      <label class="flabel" for="deleteCode">Enter the delete code to confirm <span class="req">*</span></label>
+      <input type="password" id="deleteCode" class="modal-input" placeholder="Delete code" autocomplete="off">
+      <p class="modal-err" id="deleteErr" role="alert" style="display:none"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="deleteConfirm">Delete Permanently</button>
+        <button type="button" class="btn btn-outline" id="deleteCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer class="site">
@@ -1409,6 +1434,48 @@
   var adminGate = document.getElementById('adminGate');
   var adminDesk = document.getElementById('adminDesk');
   var adminLoginMsg = document.getElementById('adminLoginMsg');
+  // In-page delete confirm (a native confirm() is auto-dismissed by some
+  // browsers, so the delete never reached the server). The API call only
+  // fires after the user taps "Delete Permanently" in the in-page box.
+  var pendingDeleteId = null;
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    document.getElementById('deleteCode').value = '';
+    var errEl = document.getElementById('deleteErr');
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+    document.getElementById('deleteModal').style.display = 'none';
+  }
+  function showDeleteErr(msg) {
+    var errEl = document.getElementById('deleteErr');
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  }
+  document.getElementById('deleteCancel').addEventListener('click', closeDeleteModal);
+  document.getElementById('deleteModal').addEventListener('click', function (e) {
+    if (e.target === this) closeDeleteModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('deleteModal').style.display === 'flex') closeDeleteModal();
+  });
+  document.getElementById('deleteCode').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('deleteConfirm').click(); }
+  });
+  document.getElementById('deleteConfirm').addEventListener('click', function () {
+    if (!pendingDeleteId) return;
+    var code = document.getElementById('deleteCode').value;
+    if (!code) { showDeleteErr('Enter the delete code to confirm.'); return; }
+    var delId = pendingDeleteId;
+    apiPost('admin/delete', { adminCode: adminCode, deleteCode: code, id: delId }).then(function (d) {
+      if (!d.ok) {
+        if (d.error === 'BAD_DELETE_CODE') { showDeleteErr('Wrong delete code. Registration was not deleted.'); return; }
+        alert(d.message || 'Could not delete.');
+        return;
+      }
+      closeDeleteModal();
+      loadRegs(regPage);
+    });
+  });
   document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var code = document.getElementById('aCode').value;
@@ -1511,11 +1578,13 @@
       return;
     }
     if (act === 'delete') {
-      if (!confirm('Delete this registration permanently? This cannot be undone. The transaction ID and mobile number will be freed for a new registration.')) return;
-      apiPost('admin/delete', { adminCode: adminCode, id: id }).then(function (d) {
-        if (!d.ok) { alert(d.message || 'Could not delete.'); return; }
-        loadRegs(regPage);
-      });
+      pendingDeleteId = id;
+      document.getElementById('deleteCode').value = '';
+      var errEl = document.getElementById('deleteErr');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+      document.getElementById('deleteModal').style.display = 'flex';
+      document.getElementById('deleteCode').focus();
       return;
     }
     var status = act === 'verify' ? 'verified' : (act === 'reject' ? 'rejected' : 'pending');

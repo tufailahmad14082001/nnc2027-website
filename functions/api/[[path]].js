@@ -24,7 +24,7 @@
 //   POST admin/activity      audit log
 //   POST admin/inbox         contact + sponsorship messages
 //   POST admin/screenshot    payment screenshot as a data URL
-//   POST admin/delete       permanently delete a registration (admin only)
+//   POST admin/delete       permanently delete a registration (admin code + separate delete code)
 //   GET  health              binding/config check (no secrets in the reply)
 
 const FEES = {
@@ -129,6 +129,18 @@ function checkAdmin(env, body) {
   if (!env.ADMIN_CODE) return fail('ADMIN_NOT_CONFIGURED', 'The Admin Desk code has not been set up in Cloudflare yet.', 503);
   if (!body || !codesEqual(body.adminCode, env.ADMIN_CODE)) {
     return fail('BAD_ADMIN_CODE', 'Wrong Admin Desk code.', 401);
+  }
+  return null;
+}
+
+// Deleting is destructive, so it needs a SECOND, separate code — the normal
+// Admin Desk code alone is never enough to delete. The delete code comes
+// from the DELETE_CODE environment variable (a Cloudflare secret) and is
+// checked server-side with the same constant-time compare.
+function checkDeleteCode(env, body) {
+  if (!env.DELETE_CODE) return fail('DELETE_NOT_CONFIGURED', 'Delete code not set up yet.', 503);
+  if (!body || !codesEqual(body.deleteCode, env.DELETE_CODE)) {
+    return fail('BAD_DELETE_CODE', 'Wrong delete code.', 401);
   }
   return null;
 }
@@ -601,11 +613,15 @@ async function handleAdminScreenshot(request, env) {
 // and mobile number are freed for a fresh registration. The delete
 // itself is then written to the audit log as the only remaining entry
 // for this registration code, so the removal stays traceable.
+// Requires BOTH the Admin Desk code AND a separate delete code
+// (DELETE_CODE env secret). The admin code alone can never delete.
 async function handleAdminDelete(request, env) {
   if (!env.DB) return fail('DB_NOT_CONFIGURED', 'The registrations database is not connected yet.', 503);
   const body = await readJson(request);
   const err = checkAdmin(env, body);
   if (err) return err;
+  const delErr = checkDeleteCode(env, body);
+  if (delErr) return delErr;
   const id = parseInt(body.id, 10);
   if (!id) return fail('BAD_REQUEST', 'Invalid registration.', 400);
   const row = await env.DB.prepare('SELECT * FROM registrations WHERE id = ? LIMIT 1').bind(id).first();
