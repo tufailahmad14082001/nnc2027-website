@@ -246,6 +246,38 @@
   footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   footer.site ul a{color:#c9d8e8;display:inline-block;padding:4px 0;min-height:32px}
   .foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:30px;padding-top:18px;font-size:.88rem;color:#8fa6bd}
+
+  /* ---- Full-site additions: status lookup, QR pass, forms, Admin Desk ---- */
+  .reg input,.reg select,.reg textarea{width:100%;padding:12px 14px;border:1px solid var(--line,#d7dee8);border-radius:10px;font:inherit;background:#fff;color:inherit}
+  .reg textarea{min-height:110px;resize:vertical}
+  .reg input[type="checkbox"]{width:auto;padding:0}
+  .reg input[type="file"]{padding:8px 10px}
+  .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.85rem;font-weight:700;white-space:nowrap}
+  .pill.pending{background:#fff4d6;color:#7a5b00}
+  .pill.verified{background:#dcf5ef;color:#084f4b}
+  .pill.rejected{background:#fdecea;color:#7a1d16}
+  .pass-card{background:#fff;border:1px solid var(--line,#d7dee8);border-radius:14px;padding:22px;margin-top:18px}
+  .pass-card h3{color:var(--navy,#0b2a4a);margin-bottom:4px}
+  .qr-box{background:#fff;border:1px solid var(--line,#d7dee8);border-radius:12px;padding:18px;text-align:center;max-width:300px;margin:16px auto}
+  .qr-box svg,.qr-box img{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+  .qr-token{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.5px;word-break:break-all}
+  .admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .admin-tabs button{padding:10px 16px;border-radius:999px;border:1px solid var(--navy,#0b2a4a);background:#fff;color:var(--navy,#0b2a4a);font:inherit;font-weight:700;cursor:pointer}
+  .admin-tabs button.active{background:var(--navy,#0b2a4a);color:#fff}
+  table.admin{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line,#d7dee8);border-radius:12px;overflow:hidden;font-size:.9rem}
+  table.admin th,table.admin td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line,#d7dee8);vertical-align:top}
+  table.admin thead th{background:var(--navy,#0b2a4a);color:#fff}
+  table.admin tr:last-child td{border-bottom:0}
+  .table-scroll{overflow-x:auto}
+  .btn-sm{padding:7px 12px;font-size:.86rem;border-radius:8px}
+  .btn-danger{background:#b3261e;color:#fff}
+  .btn-danger:hover{background:#8f1d17}
+  .admin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .admin-row input,.admin-row select{padding:10px 12px;border:1px solid var(--line,#d7dee8);border-radius:10px;font:inherit;background:#fff}
+  .log-list,.msg-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .log-list li,.msg-list li{background:#fff;border:1px solid var(--line,#d7dee8);border-radius:10px;padding:12px 14px}
+  .log-list .t,.msg-list .t{color:var(--muted,#5b6b7c);font-size:.85rem}
+  .shot-view img{max-width:100%;border:1px solid var(--line,#d7dee8);border-radius:12px}
 </style>
 </head>
 <body>
@@ -274,6 +306,8 @@
       <li><a href="#gallery">Gallery &amp; Media</a></li>
       <li><a href="#faqs">FAQs</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="#status">Check Registration</a></li>
+      <li><a href="#admin">Admin Desk</a></li>
       <li><a class="reg-link" href="#registration">Registration</a></li>
     </ul>
   </nav>
@@ -487,7 +521,7 @@
     </div>
 
     <div class="notice" role="note">
-      <p><b>Please note — this GitHub Pages copy:</b> this form is shown for information and testing only. <b>On GitHub Pages this form does not save registrations</b> — nothing you enter here is stored or sent anywhere. Registration saving stays in the Space preview until the site moves to Cloudflare, where registrations will be saved properly.</p>
+      <p><b>Your registration is saved securely.</b> Once you submit, your details, transaction ID and payment screenshot are stored on Cloudflare. The finance team checks your transaction ID against the real payment account, and your QR pass is issued only after verification. Keep your registration code safe — you need it, with your mobile number, to check your status and get your QR pass.</p>
     </div>
 
     <form class="reg" id="regForm" novalidate>
@@ -506,12 +540,41 @@
           <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com" />
         </div>
         <div>
-          <label class="flabel" for="fCity">Province / City <span class="req">*</span></label>
-          <input type="text" id="fCity" name="provinceCity" placeholder="e.g. Khyber Pakhtunkhwa / Peshawar" />
+          <label class="flabel" for="fProvince">Province <span class="req">*</span></label>
+          <input type="text" id="fProvince" name="province" placeholder="e.g. Khyber Pakhtunkhwa" />
+        </div>
+        <div>
+          <label class="flabel" for="fCity">City <span class="req">*</span></label>
+          <input type="text" id="fCity" name="city" placeholder="e.g. Peshawar" />
         </div>
         <div class="full">
           <label class="flabel" for="fInst">College / University / Institution <span class="req">*</span></label>
           <input type="text" id="fInst" name="institution" placeholder="Name of your college, university or hospital" />
+        </div>
+        <div>
+          <label class="flabel" for="fFather">Father's name <span class="req">*</span></label>
+          <input type="text" id="fFather" name="fatherName" placeholder="e.g. Muhammad Khan" />
+        </div>
+        <div>
+          <label class="flabel" for="fGender">Gender <span class="req">*</span></label>
+          <select id="fGender" name="gender">
+            <option value="">— Select gender —</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="fCnic">CNIC number</label>
+          <input type="text" id="fCnic" name="cnic" placeholder="e.g. 17301-1234567-1" />
+        </div>
+        <div>
+          <label class="flabel" for="fDesig">Designation</label>
+          <input type="text" id="fDesig" name="designation" placeholder="e.g. Staff Nurse, Nursing Student" />
+        </div>
+        <div>
+          <label class="flabel" for="fPnmc">PNC / PNMC registration number</label>
+          <input type="text" id="fPnmc" name="pnmcNumber" placeholder="If registered with the Nursing Council" />
         </div>
         <div>
           <label class="flabel" for="fCat">Participant category <span class="req">*</span></label>
@@ -519,7 +582,7 @@
             <option value="">— Select category —</option>
             <option value="student">Student</option>
             <option value="intern">Intern</option>
-            <option value="staff">Staff</option>
+            <option value="staff">Staff Nurse</option>
             <option value="rn">Registered Nurse</option>
           </select>
         </div>
@@ -540,16 +603,71 @@
           <p class="hint">Exactly as shown on your payment receipt. One transaction ID confirms one person only — the same ID used twice is refused.</p>
         </div>
         <div>
+          <label class="flabel" for="fPayMethod">Payment method</label>
+          <select id="fPayMethod" name="paymentMethod">
+            <option value="">— Select payment method —</option>
+            <option value="Easypaisa">Easypaisa</option>
+            <option value="JazzCash">JazzCash</option>
+            <option value="Bank transfer">Bank transfer</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
           <label class="flabel" for="fShot">Payment screenshot <span class="req">*</span></label>
           <input type="file" id="fShot" name="screenshot" accept="image/*" />
           <p class="hint" id="shotName">Screenshot of your successful payment. Remember: a screenshot alone is not proof — finance checks the transaction ID in the real account.</p>
         </div>
       </div>
+      <div style="margin-top:22px">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600">
+          <input type="checkbox" id="fConsent" name="consent" style="margin-top:4px" />
+          <span>I confirm the details above are correct and the transaction ID is from my own payment. <span class="req">*</span></span>
+        </label>
+      </div>
       <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
         <button type="submit" class="btn btn-teal">Submit Registration</button>
-        <span class="hint" style="margin:0">Submitting checks your details on this page only — see the notice above.</span>
+        <span class="hint" style="margin:0">Your registration is saved securely. You will receive a registration code — keep it safe.</span>
       </div>
       <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+
+<!-- 6B. CHECK REGISTRATION & QR PASS -->
+<section id="status">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Check Your Registration &amp; QR Pass</h2>
+      <p>Enter the registration code you received after registering, with the same mobile number. If your payment has been verified, your QR entry pass appears here — show it at the gate on the day.</p>
+    </div>
+    <form class="reg" id="lookupForm" novalidate>
+      <div class="form-grid">
+        <div>
+          <label class="flabel" for="lCode">Registration code <span class="req">*</span></label>
+          <input type="text" id="lCode" placeholder="e.g. NNC27-0001" />
+        </div>
+        <div>
+          <label class="flabel" for="lMobile">Mobile number <span class="req">*</span></label>
+          <input type="tel" id="lMobile" placeholder="03XX-XXXXXXX" />
+        </div>
+      </div>
+      <div style="margin-top:22px">
+        <button type="submit" class="btn btn-teal">Check My Registration</button>
+      </div>
+      <div class="form-msg" id="lookupMsg" role="status"></div>
+      <div class="pass-card" id="passBox" style="display:none">
+        <h3>Your QR Entry Pass</h3>
+        <p id="passInfo" style="margin-bottom:6px"></p>
+        <div class="qr-box" id="qrBox"></div>
+        <p style="text-align:center">Pass code: <span class="qr-token" id="passToken"></span></p>
+        <p class="hint" style="text-align:center">Keep this pass safe on your phone and bring it on the convention day. It is checked at the entrance — each pass admits one person, once.</p>
+        <div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-navy btn-sm" id="passDownload">Download Pass</button>
+          <button type="button" class="btn btn-outline btn-sm" id="passPrint">Print Pass</button>
+        </div>
+      </div>
     </form>
   </div>
 </section>
@@ -618,6 +736,48 @@
         <p class="pkg-price">Price on request</p>
         <p>For media organizations covering the convention — official media access and partner recognition.</p>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h3>Send a sponsorship inquiry</h3>
+      <p>Tell us about your organization and the partnership you are interested in. The organizing team will reply to the email you give below.</p>
+      <form class="reg" id="sponForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="sOrg">Organization <span class="req">*</span></label>
+            <input type="text" id="sOrg" placeholder="Organization name" />
+          </div>
+          <div>
+            <label class="flabel" for="sName">Contact person <span class="req">*</span></label>
+            <input type="text" id="sName" placeholder="Your full name" />
+          </div>
+          <div>
+            <label class="flabel" for="sEmail">Email <span class="req">*</span></label>
+            <input type="email" id="sEmail" placeholder="you@organization.com" />
+          </div>
+          <div>
+            <label class="flabel" for="sPhone">Phone</label>
+            <input type="tel" id="sPhone" placeholder="03XX-XXXXXXX" />
+          </div>
+          <div>
+            <label class="flabel" for="sTier">Partnership tier <span class="req">*</span></label>
+            <select id="sTier">
+              <option value="">— Select tier —</option>
+              <option>Diamond</option>
+              <option>Gold</option>
+              <option>Silver</option>
+              <option>Supporting Partner</option>
+              <option>Media Partner</option>
+            </select>
+          </div>
+          <div class="full">
+            <label class="flabel" for="sMsg">Message</label>
+            <textarea id="sMsg" placeholder="Tell us about your organization and what you would like to offer."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:18px"><button type="submit" class="btn btn-teal">Send Inquiry</button></div>
+        <div class="form-msg" id="sponMsg" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -740,10 +900,131 @@
       <h3>Organizer</h3>
       <p style="margin:0">Nursing Student Movement (NSM), Peshawar, Pakistan — organizer of the National Nurses Convention 2027.</p>
     </div>
+
+    <div class="card" style="margin-top:22px">
+      <h3>Send us a message</h3>
+      <p>Your message goes to the organizing team. For registration help, include your registration code and mobile number.</p>
+      <form class="reg" id="contactForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="cName">Your name <span class="req">*</span></label>
+            <input type="text" id="cName" placeholder="Your full name" />
+          </div>
+          <div>
+            <label class="flabel" for="cEmail">Email <span class="req">*</span></label>
+            <input type="email" id="cEmail" placeholder="you@example.com" />
+          </div>
+          <div class="full">
+            <label class="flabel" for="cSubject">Subject <span class="req">*</span></label>
+            <input type="text" id="cSubject" placeholder="What is your message about?" />
+          </div>
+          <div class="full">
+            <label class="flabel" for="cMsg">Message <span class="req">*</span></label>
+            <textarea id="cMsg" placeholder="Write your message here."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:18px"><button type="submit" class="btn btn-teal">Send Message</button></div>
+        <div class="form-msg" id="contactMsg" role="status"></div>
+      </form>
+    </div>
   </div>
 </section>
 
 </main>
+
+
+<!-- ADMIN DESK -->
+<section id="admin">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Admin Desk</h2>
+      <p>For the organizing, registration, finance and gate teams only. Verify payments, issue QR passes, check people in at the entrance, back up the data and read messages — all from here.</p>
+    </div>
+    <div class="card" id="adminGate">
+      <h3>Enter the Admin Desk code</h3>
+      <p>The code is checked on the server. It is never shown on this page and is never saved in the website files.</p>
+      <form class="reg" id="adminLoginForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="aCode">Admin Desk code <span class="req">*</span></label>
+            <input type="password" id="aCode" autocomplete="off" placeholder="Enter the code" />
+          </div>
+        </div>
+        <div style="margin-top:18px"><button type="submit" class="btn btn-navy">Open Admin Desk</button></div>
+        <div class="form-msg" id="adminLoginMsg" role="status"></div>
+      </form>
+    </div>
+    <div id="adminDesk" style="display:none">
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="active" data-tab="tab-reg">Registrations</button>
+        <button type="button" data-tab="tab-checkin">Gate Check-in</button>
+        <button type="button" data-tab="tab-backup">Data Backup</button>
+        <button type="button" data-tab="tab-activity">Activity Log</button>
+        <button type="button" data-tab="tab-inbox">Messages</button>
+        <button type="button" id="adminLock" style="margin-left:auto">Lock Desk</button>
+      </div>
+      <div id="tab-reg">
+        <div class="admin-row">
+          <select id="regFilter">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <input type="search" id="regSearch" placeholder="Search name, code, mobile or TID" style="flex:1;min-width:200px" />
+          <button type="button" class="btn btn-teal btn-sm" id="regRefresh">Refresh</button>
+        </div>
+        <div class="table-scroll"><table class="admin" id="regTable">
+          <thead><tr><th>Code</th><th>Name</th><th>Mobile</th><th>Category</th><th>Fee</th><th>TID</th><th>Status</th><th>Entry</th><th>Actions</th></tr></thead>
+          <tbody id="regRows"><tr><td colspan="9">Loading…</td></tr></tbody>
+        </table></div>
+        <div class="admin-row" style="margin-top:12px">
+          <button type="button" class="btn btn-outline btn-sm" id="regPrev">← Previous</button>
+          <span id="regPageInfo" class="hint" style="margin:0"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="regNext">Next →</button>
+        </div>
+        <div class="shot-view" id="shotBox" style="display:none;margin-top:16px"></div>
+      </div>
+      <div id="tab-checkin" style="display:none">
+        <h3>Check in at the gate</h3>
+        <p>Find a verified participant by name or registration code, or paste the exact pass code from their QR pass. A forged, rejected or revoked pass is refused, and a pass that has already entered is flagged.</p>
+        <div class="admin-row">
+          <input type="search" id="ckSearch" placeholder="Search verified by name or code" style="flex:1;min-width:200px" />
+          <button type="button" class="btn btn-teal btn-sm" id="ckSearchBtn">Search</button>
+        </div>
+        <div class="admin-row">
+          <input type="text" id="ckPass" placeholder="Or paste the QR pass code, e.g. NNC27-0001-ABC123" style="flex:1;min-width:220px" />
+          <button type="button" class="btn btn-navy btn-sm" id="ckPassBtn">Check In by Pass Code</button>
+        </div>
+        <div class="form-msg" id="ckMsg" role="status"></div>
+        <div id="ckResults"></div>
+      </div>
+      <div id="tab-backup" style="display:none">
+        <h3>Data Backup</h3>
+        <p>Download the registrations as a CSV file for backup and offline gate lists. Every download is written to the Activity Log.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-teal" data-export="all">Download All Registrations</button>
+          <button type="button" class="btn btn-outline" data-export="verified">Verified Only</button>
+          <button type="button" class="btn btn-outline" data-export="pending">Pending Only</button>
+        </div>
+        <div class="form-msg" id="backupMsg" role="status"></div>
+      </div>
+      <div id="tab-activity" style="display:none">
+        <h3>Activity Log</h3>
+        <p>Verifications, rejections, check-ins and data exports, with time.</p>
+        <div style="margin-bottom:12px"><button type="button" class="btn btn-teal btn-sm" id="actRefresh">Refresh Log</button></div>
+        <ul class="log-list" id="actList"><li>Loading…</li></ul>
+      </div>
+      <div id="tab-inbox" style="display:none">
+        <h3>Messages</h3>
+        <p>Contact messages and sponsorship inquiries from the website.</p>
+        <div style="margin-bottom:12px"><button type="button" class="btn btn-teal btn-sm" id="inboxRefresh">Refresh Messages</button></div>
+        <ul class="msg-list" id="inboxList"><li>Loading…</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer class="site">
   <div class="wrap">
@@ -765,6 +1046,8 @@
           <li><a href="#registration">Registration</a></li>
           <li><a href="#sponsorship">Sponsorship</a></li>
           <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#status">Check Registration &amp; QR Pass</a></li>
+          <li><a href="#admin">Admin Desk</a></li>
         </ul>
       </div>
       <div>
@@ -781,6 +1064,7 @@
   </div>
 </footer>
 
+<script src="js/qrcode.js"></script>
 <script>
   // Mobile menu
   var menuBtn = document.getElementById('menuBtn');
@@ -802,7 +1086,7 @@
   var fees = {
     student: { early: 300, regular: 500, label: 'Student' },
     intern:  { early: 500, regular: 700, label: 'Intern' },
-    staff:   { early: 500, regular: 700, label: 'Staff' },
+    staff:   { early: 500, regular: 700, label: 'Staff Nurse' },
     rn:      { early: 500, regular: 700, label: 'Registered Nurse' }
   };
   var catSel = document.getElementById('fCat');
@@ -833,39 +1117,371 @@
     }
   });
 
-  // Form check — this static GitHub Pages copy does NOT save registrations.
+  // ---- API helpers ----
+  function apiPost(path, body) {
+    return fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'BAD_RESPONSE', message: 'The server did not answer. Please try again.' }; }); })
+      .catch(function () { return { ok: false, error: 'NETWORK', message: 'Could not reach the server. Check your connection and try again.' }; });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pill(status) { return '<span class="pill ' + esc(status) + '">' + esc(status) + '</span>'; }
+  function showMsgEl(el, kind, text) {
+    el.className = 'form-msg show ' + kind;
+    el.innerHTML = text;
+    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // ---- Registration: saves to Cloudflare (D1 + R2) ----
   var form = document.getElementById('regForm');
   var msg = document.getElementById('formMsg');
-  function showMsg(kind, text) {
-    msg.className = 'form-msg show ' + kind;
-    msg.innerHTML = text;
-    msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
+  function showMsg(kind, text) { showMsgEl(msg, kind, text); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('fName').value.trim();
+    var father = document.getElementById('fFather').value.trim();
+    var gender = document.getElementById('fGender').value;
     var mobile = document.getElementById('fMobile').value.trim();
     var email = document.getElementById('fEmail').value.trim();
+    var province = document.getElementById('fProvince').value.trim();
     var city = document.getElementById('fCity').value.trim();
     var inst = document.getElementById('fInst').value.trim();
     var tid = document.getElementById('fTid').value.replace(/[#\s-]/g, '');
+    var shot = document.getElementById('fShot');
     var missing = [];
     if (!name) missing.push('full name');
+    if (!father) missing.push("father's name");
+    if (!gender) missing.push('gender');
     if (!mobile) missing.push('mobile number');
     if (!email || email.indexOf('@') < 1) missing.push('a valid email');
-    if (!city) missing.push('province / city');
+    if (!province) missing.push('province');
+    if (!city) missing.push('city');
     if (!inst) missing.push('college / university / institution');
     if (!catSel.value) missing.push('participant category');
     if (!perSel.value) missing.push('fee period');
     if (!tid) missing.push('transaction ID');
     if (!shot.files || !shot.files.length) missing.push('payment screenshot');
+    if (!document.getElementById('fConsent').checked) missing.push('consent');
     if (missing.length) {
       showMsg('err', '<b>Please complete:</b> ' + missing.join(', ') + '. Every field is required — one complete registration, one time only.');
       return;
     }
-    showMsg('ok', '<b>Your details are complete, ' + name.replace(/</g, '&lt;') + '.</b> On this GitHub Pages copy the form does <b>not</b> save registrations — nothing was stored or sent. Registration saving stays in the Space preview until the site moves to Cloudflare. Your transaction ID (' + tid.replace(/</g, '&lt;') + ') would then be checked by the finance team against the real account, and your QR pass issued only after verification.');
-    form.reset();
-    updateFee();
+    showMsg('ok', 'Saving your registration… please wait.');
+    var fd = new FormData(form);
+    fetch('/api/register', { method: 'POST', body: fd })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, message: 'The server did not answer. Please try again.' }; }); })
+      .then(function (d) {
+        if (!d.ok) {
+          showMsg('err', '<b>Registration was not saved.</b> ' + esc(d.message || 'Please check your details and try again.'));
+          return;
+        }
+        showMsg('ok', '<b>Registration saved, ' + esc(name) + '.</b> Your registration code is <b>' + esc(d.regCode) + '</b> — write it down. Your fee is Rs ' + d.fee + '. The finance team will check your transaction ID against the real account. Once verified, your QR pass appears in the “Check Your Registration &amp; QR Pass” section below.');
+        document.getElementById('lCode').value = d.regCode;
+        document.getElementById('lMobile').value = mobile;
+        form.reset();
+        updateFee();
+        document.getElementById('shotName').textContent = 'Screenshot of your successful payment. Remember: a screenshot alone is not proof — finance checks the transaction ID in the real account.';
+      })
+      .catch(function () {
+        showMsg('err', '<b>Registration was not saved.</b> Could not reach the server. Check your connection and try again.');
+      });
+  });
+
+  // ---- Check registration & QR pass ----
+  var lookupForm = document.getElementById('lookupForm');
+  var lookupMsg = document.getElementById('lookupMsg');
+  var passBox = document.getElementById('passBox');
+  function renderQR(token) {
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(token);
+      qr.make();
+      document.getElementById('qrBox').innerHTML = qr.createSvgTag(4, 4);
+    } catch (err) {
+      document.getElementById('qrBox').innerHTML = '<p>Pass code: <span class="qr-token">' + esc(token) + '</span></p>';
+    }
+  }
+  lookupForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    passBox.style.display = 'none';
+    var code = document.getElementById('lCode').value.trim().toUpperCase();
+    var mobile = document.getElementById('lMobile').value.trim();
+    if (!code || !mobile) {
+      showMsgEl(lookupMsg, 'err', 'Enter your registration code and mobile number.');
+      return;
+    }
+    showMsgEl(lookupMsg, 'ok', 'Checking…');
+    apiPost('lookup', { regCode: code, mobile: mobile }).then(function (d) {
+      if (!d.ok) {
+        showMsgEl(lookupMsg, 'err', '<b>Not found.</b> ' + esc(d.message || 'Check your code and mobile number and try again.'));
+        return;
+      }
+      var r = d.registration;
+      var text = '<b>' + esc(r.fullName) + '</b> — ' + esc(r.regCode) + ' · ' + esc(r.category) + ' · Fee Rs ' + r.fee + '<br>Status: ' + pill(r.status) +
+        (r.checkedIn ? ' · <b>Already checked in at the gate.</b>' : '');
+      if (r.status === 'verified') {
+        showMsgEl(lookupMsg, 'ok', text + '<br>Your payment is verified. Your QR pass is below.');
+        apiPost('pass', { regCode: code, mobile: mobile }).then(function (p) {
+          if (!p.ok) { showMsgEl(lookupMsg, 'err', esc(p.message || 'Could not load your QR pass.')); return; }
+          document.getElementById('passInfo').innerHTML = '<b>' + esc(p.pass.fullName) + '</b> · ' + esc(p.pass.regCode) + ' · ' + esc(p.pass.category);
+          document.getElementById('passToken').textContent = p.pass.passToken;
+          renderQR(p.pass.passToken);
+          passBox.style.display = 'block';
+          passBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+      } else if (r.status === 'pending') {
+        showMsgEl(lookupMsg, 'ok', text + '<br>Your payment is still being checked by the finance team. Your QR pass will appear here once it is verified.');
+      } else {
+        showMsgEl(lookupMsg, 'err', text + '<br>Your registration was rejected. Please contact the organizing team on 03397803334.');
+      }
+    });
+  });
+  document.getElementById('passDownload').addEventListener('click', function () {
+    var svg = document.querySelector('#qrBox svg');
+    if (!svg) return;
+    var blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = document.getElementById('passToken').textContent + '-qr-pass.svg';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  });
+  document.getElementById('passPrint').addEventListener('click', function () { window.print(); });
+
+  // ---- Sponsorship inquiry ----
+  var sponForm = document.getElementById('sponForm');
+  var sponMsg = document.getElementById('sponMsg');
+  sponForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = {
+      organization: document.getElementById('sOrg').value.trim(),
+      contactName: document.getElementById('sName').value.trim(),
+      email: document.getElementById('sEmail').value.trim(),
+      phone: document.getElementById('sPhone').value.trim(),
+      tier: document.getElementById('sTier').value,
+      message: document.getElementById('sMsg').value.trim()
+    };
+    if (!body.organization || !body.contactName || !body.email || body.email.indexOf('@') < 1 || !body.tier) {
+      showMsgEl(sponMsg, 'err', 'Please complete your organization, contact name, a valid email and partnership tier.');
+      return;
+    }
+    apiPost('sponsorship', body).then(function (d) {
+      if (!d.ok) { showMsgEl(sponMsg, 'err', esc(d.message || 'Could not send your inquiry. Please try again.')); return; }
+      showMsgEl(sponMsg, 'ok', '<b>Thank you.</b> Your sponsorship inquiry has been sent to the organizing team.');
+      sponForm.reset();
+    });
+  });
+
+  // ---- Contact message ----
+  var contactForm = document.getElementById('contactForm');
+  var contactMsg = document.getElementById('contactMsg');
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = {
+      name: document.getElementById('cName').value.trim(),
+      email: document.getElementById('cEmail').value.trim(),
+      subject: document.getElementById('cSubject').value.trim(),
+      message: document.getElementById('cMsg').value.trim()
+    };
+    if (!body.name || !body.email || body.email.indexOf('@') < 1 || !body.subject || body.message.length < 5) {
+      showMsgEl(contactMsg, 'err', 'Please complete your name, a valid email, subject and message.');
+      return;
+    }
+    apiPost('contact', body).then(function (d) {
+      if (!d.ok) { showMsgEl(contactMsg, 'err', esc(d.message || 'Could not send your message. Please try again.')); return; }
+      showMsgEl(contactMsg, 'ok', '<b>Thank you.</b> Your message has been sent to the organizing team.');
+      contactForm.reset();
+    });
+  });
+
+  // ---- Admin Desk ----
+  var adminCode = '';
+  var regPage = 1;
+  var regPages = 1;
+  var adminGate = document.getElementById('adminGate');
+  var adminDesk = document.getElementById('adminDesk');
+  var adminLoginMsg = document.getElementById('adminLoginMsg');
+  document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = document.getElementById('aCode').value;
+    if (!code) { showMsgEl(adminLoginMsg, 'err', 'Enter the Admin Desk code.'); return; }
+    apiPost('admin/login', { adminCode: code }).then(function (d) {
+      if (!d.ok) {
+        showMsgEl(adminLoginMsg, 'err', '<b>Wrong code.</b> ' + esc(d.message || 'Try again, or ask the organizing team for the code.'));
+        return;
+      }
+      adminCode = code;
+      adminGate.style.display = 'none';
+      adminDesk.style.display = 'block';
+      document.getElementById('aCode').value = '';
+      loadRegs(1);
+      loadActivity();
+      loadInbox();
+    });
+  });
+  document.getElementById('adminLock').addEventListener('click', function () {
+    adminCode = '';
+    adminDesk.style.display = 'none';
+    adminGate.style.display = 'block';
+    document.getElementById('adminLoginMsg').className = 'form-msg';
+    document.getElementById('adminLoginMsg').innerHTML = '';
+  });
+  var tabBtns = document.querySelectorAll('.admin-tabs button[data-tab]');
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabBtns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      ['tab-reg', 'tab-checkin', 'tab-backup', 'tab-activity', 'tab-inbox'].forEach(function (id) {
+        document.getElementById(id).style.display = (id === b.getAttribute('data-tab')) ? 'block' : 'none';
+      });
+      if (b.getAttribute('data-tab') === 'tab-activity') loadActivity();
+      if (b.getAttribute('data-tab') === 'tab-inbox') loadInbox();
+    });
+  });
+  function loadRegs(page) {
+    regPage = page || 1;
+    var tbody = document.getElementById('regRows');
+    tbody.innerHTML = '<tr><td colspan="9">Loading…</td></tr>';
+    apiPost('admin/registrations', {
+      adminCode: adminCode,
+      status: document.getElementById('regFilter').value,
+      search: document.getElementById('regSearch').value.trim(),
+      page: regPage
+    }).then(function (d) {
+      if (!d.ok) { tbody.innerHTML = '<tr><td colspan="9">' + esc(d.message || 'Could not load registrations.') + '</td></tr>'; return; }
+      regPages = d.pages;
+      document.getElementById('regPageInfo').textContent = 'Page ' + d.page + ' of ' + d.pages + ' — ' + d.total + ' registrations';
+      if (!d.rows.length) { tbody.innerHTML = '<tr><td colspan="9">No registrations match.</td></tr>'; return; }
+      var out = '';
+      d.rows.forEach(function (r) {
+        out += '<tr><td><b>' + esc(r.regCode) + '</b></td><td>' + esc(r.fullName) + '<br><span class="hint">' + esc(r.institution) + '</span></td>' +
+          '<td>' + esc(r.mobile) + '</td><td>' + esc(r.category) + '</td><td>Rs ' + r.fee + '</td>' +
+          '<td><span class="qr-token">' + esc(r.transactionId) + '</span></td><td>' + pill(r.status) + '</td>' +
+          '<td>' + (r.checkedIn ? 'Yes' : 'No') + '</td><td style="white-space:nowrap">' +
+          (r.status !== 'verified' ? '<button type="button" class="btn btn-teal btn-sm" data-act="verify" data-id="' + r.id + '">Verify</button> ' : '') +
+          (r.status !== 'rejected' ? '<button type="button" class="btn btn-danger btn-sm" data-act="reject" data-id="' + r.id + '">Reject</button> ' : '') +
+          (r.status !== 'pending' ? '<button type="button" class="btn btn-outline btn-sm" data-act="pending" data-id="' + r.id + '">Pending</button> ' : '') +
+          '<button type="button" class="btn btn-outline btn-sm" data-act="shot" data-id="' + r.id + '">Screenshot</button> ' +
+          (r.status === 'verified' && !r.checkedIn ? '<button type="button" class="btn btn-navy btn-sm" data-act="checkin" data-id="' + r.id + '">Check In</button>' : '') +
+          '</td></tr>';
+      });
+      tbody.innerHTML = out;
+    });
+  }
+  document.getElementById('regRefresh').addEventListener('click', function () { loadRegs(1); });
+  document.getElementById('regFilter').addEventListener('change', function () { loadRegs(1); });
+  var searchTimer = null;
+  document.getElementById('regSearch').addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { loadRegs(1); }, 400);
+  });
+  document.getElementById('regPrev').addEventListener('click', function () { if (regPage > 1) loadRegs(regPage - 1); });
+  document.getElementById('regNext').addEventListener('click', function () { if (regPage < regPages) loadRegs(regPage + 1); });
+  document.getElementById('regRows').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    var id = parseInt(btn.getAttribute('data-id'), 10);
+    var shotBox = document.getElementById('shotBox');
+    if (act === 'shot') {
+      shotBox.style.display = 'block';
+      shotBox.innerHTML = '<p>Loading screenshot…</p>';
+      apiPost('admin/screenshot', { adminCode: adminCode, id: id }).then(function (d) {
+        if (!d.ok) { shotBox.innerHTML = '<p>' + esc(d.message || 'No screenshot available.') + '</p>'; return; }
+        shotBox.innerHTML = '<h3>Payment screenshot</h3><img src="' + d.dataUrl + '" alt="Payment screenshot" />';
+        shotBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+      return;
+    }
+    if (act === 'checkin') {
+      apiPost('admin/checkin', { adminCode: adminCode, id: id }).then(function (d) {
+        if (!d.ok) { alert(d.message || 'Check-in failed.'); return; }
+        alert(d.fullName + ' (' + d.regCode + ') checked in.');
+        loadRegs(regPage);
+      });
+      return;
+    }
+    var status = act === 'verify' ? 'verified' : (act === 'reject' ? 'rejected' : 'pending');
+    var note = '';
+    if (act === 'reject') { note = prompt('Reason for rejection (optional, shown in the log):') || ''; }
+    apiPost('admin/set-status', { adminCode: adminCode, id: id, status: status, note: note }).then(function (d) {
+      if (!d.ok) { alert(d.message || 'Could not update.'); return; }
+      loadRegs(regPage);
+    });
+  });
+  function loadActivity() {
+    var list = document.getElementById('actList');
+    apiPost('admin/activity', { adminCode: adminCode, limit: 100 }).then(function (d) {
+      if (!d.ok) { list.innerHTML = '<li>' + esc(d.message || 'Could not load the log.') + '</li>'; return; }
+      if (!d.entries.length) { list.innerHTML = '<li>No activity yet.</li>'; return; }
+      list.innerHTML = d.entries.map(function (en) {
+        return '<li><b>' + esc(en.action) + '</b> ' + (en.reg_code ? '· ' + esc(en.reg_code) : '') + ' — ' + esc(en.detail) + '<br><span class="t">' + esc(en.created_at) + '</span></li>';
+      }).join('');
+    });
+  }
+  document.getElementById('actRefresh').addEventListener('click', loadActivity);
+  function loadInbox() {
+    var list = document.getElementById('inboxList');
+    apiPost('admin/inbox', { adminCode: adminCode }).then(function (d) {
+      if (!d.ok) { list.innerHTML = '<li>' + esc(d.message || 'Could not load messages.') + '</li>'; return; }
+      if (!d.messages.length) { list.innerHTML = '<li>No messages yet.</li>'; return; }
+      list.innerHTML = d.messages.map(function (m) {
+        return '<li><b>' + esc(m.type) + '</b> · ' + esc(m.subject || '') + '<br>' + esc(m.name) + ' — ' + esc(m.email) + (m.organization ? ' · ' + esc(m.organization) : '') + (m.tier ? ' · ' + esc(m.tier) : '') + '<br>' + esc(m.message) + '<br><span class="t">' + esc(m.created_at) + '</span></li>';
+      }).join('');
+    });
+  }
+  document.getElementById('inboxRefresh').addEventListener('click', loadInbox);
+  document.getElementById('ckSearchBtn').addEventListener('click', function () {
+    var q = document.getElementById('ckSearch').value.trim();
+    var box = document.getElementById('ckResults');
+    var m = document.getElementById('ckMsg');
+    if (q.length < 2) { showMsgEl(m, 'err', 'Type at least 2 characters to search.'); return; }
+    apiPost('admin/checkin-search', { adminCode: adminCode, query: q }).then(function (d) {
+      if (!d.ok) { showMsgEl(m, 'err', esc(d.message || 'Search failed.')); return; }
+      if (!d.rows.length) { box.innerHTML = '<p>No verified registration matches.</p>'; return; }
+      m.className = 'form-msg';
+      m.innerHTML = '';
+      box.innerHTML = d.rows.map(function (r) {
+        return '<div class="card" style="margin-bottom:10px"><b>' + esc(r.fullName) + '</b> · ' + esc(r.regCode) + ' · ' + esc(r.category) + ' · ' + (r.checkedIn ? '<b>Already checked in</b>' : 'Not yet checked in') +
+          (r.checkedIn ? '' : ' <button type="button" class="btn btn-navy btn-sm" data-ck="' + r.id + '">Check In</button>') + '</div>';
+      }).join('');
+    });
+  });
+  document.getElementById('ckResults').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-ck]');
+    if (!btn) return;
+    var id = parseInt(btn.getAttribute('data-ck'), 10);
+    var m = document.getElementById('ckMsg');
+    apiPost('admin/checkin', { adminCode: adminCode, id: id }).then(function (d) {
+      if (!d.ok) { showMsgEl(m, 'err', '<b>Entry refused.</b> ' + esc(d.message || '')); return; }
+      showMsgEl(m, 'ok', '<b>Checked in:</b> ' + esc(d.fullName) + ' (' + esc(d.regCode) + ').');
+      document.getElementById('ckSearchBtn').click();
+    });
+  });
+  document.getElementById('ckPassBtn').addEventListener('click', function () {
+    var t = document.getElementById('ckPass').value.trim();
+    var m = document.getElementById('ckMsg');
+    if (t.length < 8) { showMsgEl(m, 'err', 'Paste the full pass code from the QR pass.'); return; }
+    apiPost('admin/checkin-bypass', { adminCode: adminCode, passText: t }).then(function (d) {
+      if (!d.ok) { showMsgEl(m, 'err', '<b>Entry refused.</b> ' + esc(d.message || '')); return; }
+      showMsgEl(m, 'ok', '<b>Checked in:</b> ' + esc(d.fullName) + ' (' + esc(d.regCode) + ').');
+    });
+  });
+  document.querySelectorAll('[data-export]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var st = b.getAttribute('data-export');
+      var m = document.getElementById('backupMsg');
+      showMsgEl(m, 'ok', 'Preparing the CSV backup…');
+      apiPost('admin/export', { adminCode: adminCode, status: st }).then(function (d) {
+        if (!d.ok) { showMsgEl(m, 'err', esc(d.message || 'Export failed.')); return; }
+        var blob = new Blob([d.csv], { type: 'text/csv' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'nnc2027-registrations-' + st + '.csv';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        showMsgEl(m, 'ok', '<b>Downloaded.</b> ' + d.count + ' registrations (' + esc(d.status) + '). The download was written to the Activity Log.');
+      });
+    });
   });
 </script>
 </body>

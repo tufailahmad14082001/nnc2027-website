@@ -1,23 +1,54 @@
 # National Nurses Convention 2027 — Website
 
-Static website for the National Nurses Convention 2027, organised by the
-Nursing Student Movement (NSM), Peshawar.
+Full working website for the National Nurses Convention 2027, organised by
+the Nursing Student Movement (NSM), Peshawar. Plain HTML/CSS/JavaScript —
+no React, no framework — so the team can edit the files directly.
 
 Theme: One Profession – One Voice – One Struggle
 
+Live site: https://nnc2027.pages.dev/
+
+## What the site does
+
+- **Registration that saves.** One-time form: full details, transaction ID
+  and payment screenshot. The transaction ID is checked server-side — one
+  transaction ID confirms one person only, a duplicate is refused
+  automatically, and a duplicate mobile number is refused too. A screenshot
+  alone is never proof; the finance team checks the transaction ID against
+  the real payment account.
+- **Check Your Registration & QR Pass.** Participants check their status
+  with registration code + mobile. The QR pass appears only after
+  verification, and is drawn in the browser from the pass token.
+- **Admin Desk.** Server-side code (never in this repo). Verify / reject /
+  back to pending, view payment screenshots, entrance check-in (by search
+  or by QR pass code — forged, rejected or revoked passes are refused and
+  double entry is flagged), CSV data backup, Activity Log, and the
+  contact/sponsorship inbox.
+- **Contact and sponsorship forms** that save messages for the team.
+
 ## Files
 
-- `index.html` — the whole website: Home, About, Welcome Messages, Agenda &
-  Themes, Speakers & Guests, Registration, Programme / Schedule, Organizing
-  Committee, Sponsorship, Gallery & Media, FAQs, Contact. Plain HTML/CSS/
-  JavaScript, no backend.
+- `index.html` — the whole public website: Home, About, Welcome Messages,
+  Agenda & Themes, Speakers & Guests, Registration, Check Registration &
+  QR Pass, Programme / Schedule, Organizing Committee, Sponsorship,
+  Gallery & Media, FAQs, Contact, Admin Desk.
+- `js/qrcode.js` — QR code library (MIT, Kazuhiko Arase), used in the
+  browser to draw a participant's QR pass.
+- `functions/api/[[path]].js` — the whole backend (Cloudflare Pages
+  Functions): registration, lookup, QR pass, contact, sponsorship,
+  Admin Desk, check-in, CSV backup, audit log.
+- `schema.sql` — the database tables for Cloudflare D1.
+- `SETUP.md` — the one-time Cloudflare setup: D1 database, R2 bucket,
+  Admin Desk secret, redeploy, and how to test.
 
-## Important — registration
+## How data is stored
 
-This is a static copy for checking and testing on GitHub Pages. The
-registration form on this site does **not** save registrations. Saving,
-payment verification by transaction ID, QR passes and the Admin Desk live
-only in the Space preview, and will move to Cloudflare for the final site.
+- Registrations, messages and the audit log: Cloudflare **D1** database
+  (binding `DB`).
+- Payment screenshots: Cloudflare **R2** bucket (binding `SCREENSHOTS`).
+- Admin Desk code: Cloudflare **secret** `ADMIN_CODE`, checked server-side.
+  It is not in this repo, not in the website files, and not in the browser.
+- The live site starts empty — no test rows are shipped.
 
 ## Facts on the site
 
@@ -29,5 +60,7 @@ only in the Space preview, and will move to Cloudflare for the final site.
 
 ## Hosting
 
-- Test here first. When final, this same static site moves to Cloudflare
-  Pages. It is not published publicly from this repo without Esum's say-so.
+- Cloudflare Pages project `nnc2027`, from this repo (`main` branch, no
+  build command, output `/`). Every push to `main` redeploys automatically.
+- Before registrations can save, the one-time setup in `SETUP.md` must be
+  done (D1 + R2 + `ADMIN_CODE` secret), then redeploy.
