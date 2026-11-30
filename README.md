@@ -22,7 +22,9 @@ Live site: https://nnc2027.pages.dev/
 - **Admin Desk.** Server-side code (never in this repo). Verify / reject /
   back to pending, view payment screenshots, entrance check-in (by search
   or by QR pass code — forged, rejected or revoked passes are refused and
-  double entry is flagged), CSV data backup, Activity Log, and the
+  double entry is flagged), permanently delete a registration (with a
+  confirm step — deleting frees its transaction ID and mobile number for
+  a fresh registration), CSV data backup, Activity Log, and the
   contact/sponsorship inbox.
 - **Contact and sponsorship forms** that save messages for the team.
 

@@ -24,6 +24,7 @@
 //   POST admin/activity      audit log
 //   POST admin/inbox         contact + sponsorship messages
 //   POST admin/screenshot    payment screenshot as a data URL
+//   POST admin/delete       permanently delete a registration (admin only)
 //   GET  health              binding/config check (no secrets in the reply)
 
 const FEES = {
@@ -594,6 +595,29 @@ async function handleAdminScreenshot(request, env) {
   return json({ ok: true, dataUrl });
 }
 
+// ------------------------------------------------------------- admin/delete
+// Permanently delete a registration: the row (its screenshot is stored
+// in the same row), plus its audit-log entries, so the transaction ID
+// and mobile number are freed for a fresh registration. The delete
+// itself is then written to the audit log as the only remaining entry
+// for this registration code, so the removal stays traceable.
+async function handleAdminDelete(request, env) {
+  if (!env.DB) return fail('DB_NOT_CONFIGURED', 'The registrations database is not connected yet.', 503);
+  const body = await readJson(request);
+  const err = checkAdmin(env, body);
+  if (err) return err;
+  const id = parseInt(body.id, 10);
+  if (!id) return fail('BAD_REQUEST', 'Invalid registration.', 400);
+  const row = await env.DB.prepare('SELECT * FROM registrations WHERE id = ? LIMIT 1').bind(id).first();
+  if (!row) return fail('NOT_FOUND', 'Registration not found.', 404);
+  const regCode = row.reg_code;
+  const fullName = row.full_name;
+  await env.DB.prepare('DELETE FROM activity_log WHERE reg_code = ?').bind(regCode).run();
+  await env.DB.prepare('DELETE FROM registrations WHERE id = ?').bind(id).run();
+  await logActivity(env, 'DELETE', regCode, fullName + ' — registration deleted permanently.');
+  return json({ ok: true, regCode });
+}
+
 // ------------------------------------------------------------------ router
 export async function onRequest(context) {
   const { request, env } = context;
@@ -628,6 +652,7 @@ export async function onRequest(context) {
       case 'admin/activity': return handleAdminActivity(request, env);
       case 'admin/inbox': return handleAdminInbox(request, env);
       case 'admin/screenshot': return handleAdminScreenshot(request, env);
+      case 'admin/delete': return handleAdminDelete(request, env);
       default: return fail('NOT_FOUND', 'Unknown API endpoint: /api/' + route, 404);
     }
   } catch (e) {
