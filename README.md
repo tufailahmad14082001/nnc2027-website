@@ -38,14 +38,17 @@ Live site: https://nnc2027.pages.dev/
   Functions): registration, lookup, QR pass, contact, sponsorship,
   Admin Desk, check-in, CSV backup, audit log.
 - `schema.sql` — the database tables for Cloudflare D1.
-- `SETUP.md` — the one-time Cloudflare setup: D1 database, R2 bucket,
-  Admin Desk secret, redeploy, and how to test.
+- `SETUP.md` — the one-time Cloudflare setup: D1 database, Admin Desk
+  secret, redeploy, and how to test. No R2, no card needed.
 
 ## How data is stored
 
 - Registrations, messages and the audit log: Cloudflare **D1** database
   (binding `DB`).
-- Payment screenshots: Cloudflare **R2** bucket (binding `SCREENSHOTS`).
+- Payment screenshots: also in **D1** — compressed in the browser to about
+  200 KB (JPEG, max 1024 px) and stored as base64 TEXT in the
+  `registrations` table. No R2 bucket is used, because R2 needs a payment
+  method on file and the team has no card.
 - Admin Desk code: Cloudflare **secret** `ADMIN_CODE`, checked server-side.
   It is not in this repo, not in the website files, and not in the browser.
 - The live site starts empty — no test rows are shipped.
@@ -63,4 +66,4 @@ Live site: https://nnc2027.pages.dev/
 - Cloudflare Pages project `nnc2027`, from this repo (`main` branch, no
   build command, output `/`). Every push to `main` redeploys automatically.
 - Before registrations can save, the one-time setup in `SETUP.md` must be
-  done (D1 + R2 + `ADMIN_CODE` secret), then redeploy.
+  done (D1 + `ADMIN_CODE` secret), then redeploy. No card is needed.

@@ -1,6 +1,15 @@
 -- National Nurses Convention 2027 — Cloudflare D1 schema.
 -- Run this once in the D1 console: Cloudflare dashboard > D1 > nnc2027-db > Console.
 -- It is safe to run twice (IF NOT EXISTS everywhere).
+--
+-- If your nnc2027-db was created BEFORE the screenshot_data column was
+-- added, this file alone will NOT add it to the existing table (CREATE
+-- TABLE IF NOT EXISTS leaves an existing table untouched). That is fine:
+-- the site adds the column itself on the first registration
+-- (ALTER TABLE ... ADD COLUMN, ignored if it already exists). If you
+-- prefer to add it by hand, run this ONCE in the D1 console:
+--   ALTER TABLE registrations ADD COLUMN screenshot_data TEXT;
+-- Do NOT run that line twice — SQLite has no IF NOT EXISTS for ADD COLUMN.
 
 CREATE TABLE IF NOT EXISTS registrations (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -23,7 +32,11 @@ CREATE TABLE IF NOT EXISTS registrations (
   payment_method TEXT NOT NULL DEFAULT '',
   transaction_id TEXT NOT NULL,
   tid_norm TEXT NOT NULL,
+  -- Payment screenshot, compressed in the browser to ~200 KB and stored
+  -- here as base64 TEXT (no R2 bucket, no card needed). screenshot_key is
+  -- kept only so old rows still read; new registrations use screenshot_data.
   screenshot_key TEXT,
+  screenshot_data TEXT,
   screenshot_mime TEXT,
   status TEXT NOT NULL DEFAULT 'pending',
   pass_token TEXT,

@@ -1,7 +1,9 @@
 // National Nurses Convention 2027 — Cloudflare Pages Functions API.
 //
-// All data lives in Cloudflare D1 (database binding `DB`) and payment
-// screenshots in Cloudflare R2 (bucket binding `SCREENSHOTS`).
+// All data lives in Cloudflare D1 (database binding `DB`) — registrations,
+// messages, the audit log AND the payment screenshots (compressed in the
+// browser to ~200 KB, stored as base64 TEXT in D1). No R2, no card needed:
+// R2 was removed because it requires a payment method on file.
 // The Admin Desk code is NEVER stored in this repo: it comes from the
 // `ADMIN_CODE` environment variable (a Cloudflare secret) and is checked
 // server-side on every admin request.
@@ -31,7 +33,10 @@ const FEES = {
   rn: { early: 500, regular: 700, label: 'Registered Nurse' },
 };
 
-const MAX_SCREENSHOT_BYTES = 8 * 1024 * 1024; // 8 MB
+// Screenshots are compressed in the browser to ~200 KB before upload, so
+// 512 KB here is a generous safety cap (a compressed screenshot that is
+// still larger is rejected with a clear message).
+const MAX_SCREENSHOT_BYTES = 512 * 1024; // 512 KB
 const PAGE_SIZE = 50;
 
 function json(data, status = 200) {
@@ -85,6 +90,28 @@ function csvCell(v) {
 
 function nowIso() {
   return new Date().toISOString();
+}
+
+// Binary bytes -> base64 string (chunked so large images do not blow the stack).
+function bytesToBase64(bytes) {
+  let binary = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
+}
+
+// The screenshot_data column was added after the first database was
+// created. Fresh databases get it from schema.sql; on an older database
+// this adds it on first use. The ALTER fails (harmlessly) when the
+// column already exists, so this is safe to run on every registration.
+async function ensureScreenshotColumn(env) {
+  try {
+    await env.DB.prepare('ALTER TABLE registrations ADD COLUMN screenshot_data TEXT').run();
+  } catch (e) {
+    // Column already exists — nothing to do.
+  }
 }
 
 // Constant-time comparison so the admin code cannot be guessed by timing.
@@ -151,7 +178,7 @@ function adminReg(row) {
     fee: row.fee,
     paymentMethod: row.payment_method,
     transactionId: row.transaction_id,
-    hasScreenshot: !!row.screenshot_key,
+    hasScreenshot: !!row.screenshot_data,
     status: row.status,
     checkedIn: !!row.checked_in,
     checkedInAt: row.checked_in_at,
@@ -172,7 +199,9 @@ async function readJson(request) {
 // ---------------------------------------------------------------- register
 async function handleRegister(request, env) {
   if (!env.DB) return fail('DB_NOT_CONFIGURED', 'The registrations database is not connected yet.', 503);
-  if (!env.SCREENSHOTS) return fail('STORAGE_NOT_CONFIGURED', 'Screenshot storage is not connected yet.', 503);
+  // Adds the screenshot_data column on older databases that were created
+  // before it existed; a no-op when it is already there.
+  await ensureScreenshotColumn(env);
 
   let form;
   try {
@@ -200,6 +229,9 @@ async function handleRegister(request, env) {
     consent: form.get('consent'),
   };
   const shot = form.get('screenshot');
+  // The browser compresses the screenshot and sends it as a base64 data
+  // URL in this field; a raw file upload is also accepted as a fallback.
+  const shotDataField = form.get('screenshotData');
 
   const missing = [];
   if (f.fullName.length < 2) missing.push('full name');
@@ -213,15 +245,33 @@ async function handleRegister(request, env) {
   if (!FEES[f.category]) missing.push('participant category');
   if (!['early', 'regular'].includes(f.period)) missing.push('fee period');
   if (normalizeTid(f.transactionId).length < 4) missing.push('transaction ID');
-  if (!shot || typeof shot === 'string' || !shot.size) missing.push('payment screenshot');
+  const hasShotFile = shot && typeof shot !== 'string' && shot.size > 0;
+  const hasShotData = typeof shotDataField === 'string' && shotDataField.startsWith('data:image/');
+  if (!hasShotFile && !hasShotData) missing.push('payment screenshot');
   if (f.consent !== 'on' && f.consent !== 'true' && f.consent !== true) missing.push('consent');
   if (missing.length) return fail('MISSING_FIELDS', 'Please complete: ' + missing.join(', ') + '.', 400);
 
-  if (!shot.type || !shot.type.startsWith('image/')) {
-    return fail('BAD_SCREENSHOT', 'The payment screenshot must be an image file.', 400);
-  }
-  if (shot.size > MAX_SCREENSHOT_BYTES) {
-    return fail('BAD_SCREENSHOT', 'The payment screenshot is too large (maximum 8 MB).', 400);
+  // Read the screenshot into base64 TEXT for storage in D1. Primary path:
+  // the compressed data URL the browser sends; fallback: a raw image file.
+  let shotBase64 = '';
+  let shotMime = 'image/jpeg';
+  if (hasShotData) {
+    const m = shotDataField.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$/);
+    if (!m) return fail('BAD_SCREENSHOT', 'The payment screenshot could not be read. Please choose the image again.', 400);
+    shotMime = m[1];
+    shotBase64 = m[2];
+    if (Math.ceil(shotBase64.length * 3 / 4) > MAX_SCREENSHOT_BYTES) {
+      return fail('BAD_SCREENSHOT', 'The payment screenshot is too large. Please choose a smaller image.', 400);
+    }
+  } else {
+    if (!shot.type || !shot.type.startsWith('image/')) {
+      return fail('BAD_SCREENSHOT', 'The payment screenshot must be an image file.', 400);
+    }
+    if (shot.size > MAX_SCREENSHOT_BYTES) {
+      return fail('BAD_SCREENSHOT', 'The payment screenshot is too large (maximum 512 KB after compression). Please choose a smaller image.', 400);
+    }
+    shotMime = shot.type || 'image/jpeg';
+    shotBase64 = bytesToBase64(new Uint8Array(await shot.arrayBuffer()));
   }
 
   const tidNorm = normalizeTid(f.transactionId);
@@ -243,36 +293,23 @@ async function handleRegister(request, env) {
     return fail('DUPLICATE_MOBILE', 'This mobile number is already registered. One person cannot register twice with the same mobile number.', 409);
   }
 
-  const ext = (shot.name && shot.name.includes('.') ? shot.name.split('.').pop() : 'jpg')
-    .toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-  const shotKey = 'shots/' + crypto.randomUUID() + '.' + ext;
-  try {
-    await env.SCREENSHOTS.put(shotKey, shot.stream(), {
-      httpMetadata: { contentType: shot.type || 'image/jpeg' },
-    });
-  } catch (e) {
-    console.error('R2 upload failed', e);
-    return fail('UPLOAD_FAILED', 'Could not save the payment screenshot. Please try again.', 500);
-  }
-
   let inserted;
   try {
     inserted = await env.DB.prepare(
       `INSERT INTO registrations
         (reg_code, full_name, father_name, gender, cnic, mobile, mobile_norm, email,
          province, city, institution, category, designation, pnmc_number, period, fee,
-         payment_method, transaction_id, tid_norm, screenshot_key, screenshot_mime,
+         payment_method, transaction_id, tid_norm, screenshot_data, screenshot_mime,
          status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`
     ).bind(
       'PENDING', f.fullName, f.fatherName, f.gender, f.cnic, f.mobile, mobileNorm, f.email,
       f.province, f.city, f.institution, FEES[f.category].label, f.designation, f.pnmcNumber,
-      f.period, fee, f.paymentMethod, f.transactionId, tidNorm, shotKey, shot.type,
+      f.period, fee, f.paymentMethod, f.transactionId, tidNorm, shotBase64, shotMime,
       nowIso(), nowIso()
     ).run();
   } catch (e) {
     // A race that slips past the checks above is caught by the unique indexes.
-    await env.SCREENSHOTS.delete(shotKey).catch(() => {});
     const msg = String(e && e.message || '');
     if (/UNIQUE constraint failed: registrations.tid_norm/i.test(msg)) {
       return fail('DUPLICATE_TID', 'This transaction ID has already been used for a registration. One transaction ID confirms one person only.', 409);
@@ -544,24 +581,16 @@ async function handleAdminInbox(request, env) {
 
 async function handleAdminScreenshot(request, env) {
   if (!env.DB) return fail('DB_NOT_CONFIGURED', 'The registrations database is not connected yet.', 503);
-  if (!env.SCREENSHOTS) return fail('STORAGE_NOT_CONFIGURED', 'Screenshot storage is not connected yet.', 503);
   const body = await readJson(request);
   const err = checkAdmin(env, body);
   if (err) return err;
   const id = parseInt(body.id, 10);
   if (!id) return fail('BAD_REQUEST', 'Invalid registration.', 400);
-  const row = await env.DB.prepare('SELECT screenshot_key, screenshot_mime FROM registrations WHERE id = ? LIMIT 1').bind(id).first();
-  if (!row || !row.screenshot_key) return fail('NOT_FOUND', 'No screenshot saved for this registration.', 404);
-  const obj = await env.SCREENSHOTS.get(row.screenshot_key);
-  if (!obj) return fail('NOT_FOUND', 'The saved screenshot could not be found.', 404);
-  const buf = await obj.arrayBuffer();
-  const bytes = new Uint8Array(buf);
-  let binary = '';
-  const CHUNK = 0x8000;
-  for (let i = 0; i < bytes.length; i += CHUNK) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
-  }
-  const dataUrl = 'data:' + (row.screenshot_mime || obj.httpMetadata.contentType || 'image/jpeg') + ';base64,' + btoa(binary);
+  // Adds the screenshot_data column on older databases (no-op if present).
+  await ensureScreenshotColumn(env);
+  const row = await env.DB.prepare('SELECT screenshot_data, screenshot_mime FROM registrations WHERE id = ? LIMIT 1').bind(id).first();
+  if (!row || !row.screenshot_data) return fail('NOT_FOUND', 'No screenshot saved for this registration.', 404);
+  const dataUrl = 'data:' + (row.screenshot_mime || 'image/jpeg') + ';base64,' + row.screenshot_data;
   return json({ ok: true, dataUrl });
 }
 
@@ -572,10 +601,13 @@ export async function onRequest(context) {
   const route = segments.join('/');
   try {
     if (request.method === 'GET' && route === 'health') {
+      // "screenshots" now means screenshot storage in D1 (no R2 any more):
+      // screenshots are stored as base64 TEXT in the registrations table,
+      // so they are available whenever the database is.
       return json({
         ok: true,
         db: !!env.DB,
-        screenshots: !!env.SCREENSHOTS,
+        screenshots: !!env.DB,
         adminConfigured: !!env.ADMIN_CODE,
       });
     }

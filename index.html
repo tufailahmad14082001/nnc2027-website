@@ -1131,7 +1131,40 @@
     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  // ---- Registration: saves to Cloudflare (D1 + R2) ----
+  // ---- Registration: saves to Cloudflare (D1 only — no R2) ----
+  // The payment screenshot is resized and compressed in the browser to
+  // about 200 KB (JPEG, max 1024 px on the longest side) and sent as a
+  // base64 data URL, so it can be stored as TEXT in the D1 database.
+  // No R2 bucket and no payment card are needed for storage.
+  function compressScreenshot(file) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var maxSide = 1024;
+        var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var tries = [[0.82, scale], [0.7, scale], [0.6, scale], [0.5, scale * 0.75], [0.45, scale * 0.6]];
+        var i = 0;
+        (function next() {
+          if (i >= tries.length) { resolve(null); return; }
+          var q = tries[i][0], s = tries[i][1];
+          i++;
+          var cw = Math.max(1, Math.round(img.naturalWidth * s));
+          var ch = Math.max(1, Math.round(img.naturalHeight * s));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          var dataUrl = cv.toDataURL('image/jpeg', q);
+          // ~270 KB of base64 is ~200 KB of image data.
+          if (dataUrl.length <= 270 * 1024 || i >= tries.length) resolve(dataUrl);
+          else next();
+        })();
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
   var form = document.getElementById('regForm');
   var msg = document.getElementById('formMsg');
   function showMsg(kind, text) { showMsgEl(msg, kind, text); }
@@ -1165,9 +1198,19 @@
       showMsg('err', '<b>Please complete:</b> ' + missing.join(', ') + '. Every field is required — one complete registration, one time only.');
       return;
     }
-    showMsg('ok', 'Saving your registration… please wait.');
-    var fd = new FormData(form);
-    fetch('/api/register', { method: 'POST', body: fd })
+    showMsg('ok', 'Compressing your screenshot and saving your registration… please wait.');
+    var file = shot.files[0];
+    compressScreenshot(file).then(function (dataUrl) {
+      var fd = new FormData(form);
+      if (dataUrl) {
+        // Send the compressed image instead of the original file.
+        fd.delete('screenshot');
+        fd.append('screenshotData', dataUrl);
+        var kb = Math.round((dataUrl.length * 3 / 4) / 1024);
+        shotName.textContent = 'Screenshot compressed to about ' + kb + ' KB for upload — remember, a screenshot alone is not proof; finance checks the transaction ID in the real account.';
+      }
+      return fetch('/api/register', { method: 'POST', body: fd });
+    })
       .then(function (r) { return r.json().catch(function () { return { ok: false, message: 'The server did not answer. Please try again.' }; }); })
       .then(function (d) {
         if (!d.ok) {
