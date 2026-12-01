@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Admin Desk for the National Nurses Convention 2027 — for the organizing, registration, finance and gate teams only." />
+<title>Admin Desk — National Nurses Convention 2027</title>
+<link rel="icon" href="images/nsm-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#0a2547;
+  --navy-deep:#071a33;
+  --navy-soft:#123a66;
+  --teal:#0e8a84;
+  --teal-dark:#0a6b66;
+  --teal-ink:#084f4b;
+  --teal-soft:#e2f2f0;
+  --teal-pale:#f2f8f7;
+  --ink:#101f33;
+  --secondary:#47586c;
+  --muted:#66788c;
+  --line:rgba(16,31,51,.12);
+  --line-strong:rgba(16,31,51,.22);
+  --bg:#f6f7f9;
+  --bg-alt:#edf0f4;
+  --card:#ffffff;
+  --gold:#9a7b14;
+  --danger:#b3261e;
+  --danger-dark:#8f1d17;
+  --warn-bg:#fdf6e0;
+  --warn-line:#e3c566;
+  --warn-ink:#6b5410;
+  --radius:16px;
+  --radius-sm:10px;
+  --radius-xs:8px;
+  --shadow:0 1px 2px rgba(16,31,51,.05),0 8px 24px rgba(16,31,51,.06);
+  --shadow-lg:0 2px 4px rgba(16,31,51,.06),0 16px 40px rgba(16,31,51,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Libre Franklin",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  font-size:16px;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--teal-dark)}
+h1,h2,h3,h4{color:var(--navy);line-height:1.2;margin:0 0 8px;font-weight:600}
+p{margin:0 0 16px}
+.wrap{max-width:1184px;margin:0 auto;padding:0 24px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- Header / nav ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:var(--navy);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-in{display:flex;align-items:center;gap:16px;padding:12px 24px;max-width:1184px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.brand .b-name{color:#fff;font-weight:600;font-size:16px;line-height:1.2}
+.brand .b-sub{color:#9fd8d3;font-size:13px;font-weight:400}
+.menu-btn{
+  margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:var(--radius-xs);
+  font:inherit;font-weight:600;font-size:15px;padding:10px 18px;min-height:44px;cursor:pointer;
+  transition:background-color 150ms var(--ease);
+}
+.menu-btn:hover{background:var(--teal-dark)}
+nav.main{display:none;background:var(--navy-deep)}
+nav.main.open{display:block}
+nav.main ul{list-style:none;margin:0;padding:8px 16px 16px;display:grid;gap:2px}
+nav.main a{
+  display:flex;align-items:center;color:#dbe7f2;text-decoration:none;font-weight:500;font-size:15px;
+  padding:11px 12px;border-radius:var(--radius-xs);min-height:44px;
+  transition:background-color 150ms var(--ease),color 150ms var(--ease);
+}
+nav.main a:hover,nav.main a:focus{background:rgba(255,255,255,.08);color:#fff}
+nav.main a.reg-link{background:#fff;color:var(--navy);font-weight:600;text-align:center;justify-content:center;margin-top:8px}
+nav.main a.reg-link:hover{background:#e8f2f1}
+@media (min-width:1020px){
+  .menu-btn{display:none}
+  nav.main{display:block;background:var(--navy)}
+  nav.main ul{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:0 16px 12px}
+  nav.main a{padding:10px 12px;font-size:14px;min-height:44px}
+  nav.main a.reg-link{margin-top:0;margin-left:8px;padding:10px 20px}
+}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--navy);color:#fff;padding:64px 0 64px}
+.hero-grid{display:grid;gap:48px;align-items:center}
+.hero .kicker{
+  display:flex;align-items:center;gap:10px;
+  color:#9fd8d3;font-size:14px;font-weight:500;margin:0 0 20px;
+}
+.kicker-mark{width:8px;height:8px;background:var(--teal);flex:none}
+.hero h1{color:#fff;font-size:40px;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-bottom:16px}
+.hero .theme{font-size:20px;font-weight:500;color:#8fe0da;margin-bottom:16px}
+.hero p.lede{color:#d5e2ee;max-width:560px;font-size:17px;line-height:1.65;margin-bottom:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
+.hero-fact{
+  border:1px solid rgba(255,255,255,.22);border-radius:var(--radius-sm);
+  padding:12px 16px;min-width:140px;
+}
+.hero-fact-label{display:block;font-size:12px;color:#9fd8d3;font-weight:500;margin-bottom:2px}
+.hero-fact-value{display:block;font-size:15px;font-weight:600;color:#fff}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;font-weight:600;border-radius:var(--radius-sm);
+  padding:13px 24px;min-height:48px;font-size:15px;cursor:pointer;border:0;font-family:inherit;
+  transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease);
+}
+.btn-teal{background:var(--teal-dark);color:#fff}
+.btn-teal:hover{background:var(--teal-ink)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-deep)}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-outline:hover{border-color:var(--teal-dark);color:var(--teal-dark)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:var(--danger-dark)}
+.btn-sm{padding:10px 16px;font-size:14px;min-height:44px}
+
+/* Hero pass preview — the one rich moment, built in code */
+.hero-visual{min-width:0}
+.pass-preview{
+  background:#fff;color:var(--ink);border-radius:20px;padding:24px;
+  box-shadow:0 2px 4px rgba(0,0,0,.2),0 24px 48px rgba(0,0,0,.28);
+  max-width:440px;margin:0 auto;width:100%;
+}
+.pass-preview-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pass-monogram{
+  width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;letter-spacing:.02em;
+}
+.pass-preview-title{font-size:15px;font-weight:600;color:var(--navy);line-height:1.3;flex:1}
+.pass-preview-year{font-size:13px;font-weight:600;color:var(--teal-dark);border:1px solid var(--line-strong);border-radius:6px;padding:4px 8px}
+.pass-preview-body{display:flex;gap:20px;padding:20px 0;align-items:flex-start}
+.pass-preview-qr{width:132px;flex:none;border:1px solid var(--line);border-radius:12px;padding:8px}
+.pass-preview-qr svg{width:100%;height:auto;display:block}
+.pass-preview-name{font-size:18px;font-weight:600;color:var(--navy);margin:0 0 4px}
+.pass-preview-meta{font-size:14px;color:var(--secondary);margin:0 0 4px}
+.pass-preview-code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:14px;
+  color:var(--navy);letter-spacing:.02em;word-break:break-all;margin:8px 0 0;
+}
+.pass-preview-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted);
+}
+.pass-preview-status{
+  background:var(--teal-soft);color:var(--teal-ink);font-weight:600;font-size:13px;
+  border-radius:6px;padding:4px 10px;white-space:nowrap;
+}
+.hero-visual-caption{text-align:center;color:#9fb4c8;font-size:13px;margin:16px 0 0}
+@media (min-width:1020px){
+  .hero{padding:96px 0 88px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:64px}
+  .hero h1{font-size:56px}
+  .hero .theme{font-size:22px}
+  .pass-preview{margin:0 0 0 auto}
+}
+
+/* ---------- Sections ---------- */
+section{padding:56px 0;scroll-margin-top:140px}
+section.alt{background:var(--bg-alt)}
+.sec-head{max-width:720px;margin-bottom:32px}
+.sec-head h2{font-size:30px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
+.sec-head p{color:var(--secondary);font-size:17px;margin-bottom:0}
+.sec-head p:last-child{margin-bottom:0}
+.rule{width:40px;height:4px;background:var(--teal);border-radius:2px;margin-bottom:16px}
+.subhead{font-size:20px;font-weight:600;margin-bottom:16px}
+@media (min-width:1020px){
+  section{padding:80px 0}
+  .sec-head h2{font-size:34px}
+}
+
+/* Fees — split layout on desktop: text left, table right */
+.fees .wrap{display:grid;gap:24px}
+.fees .sec-head{margin-bottom:0}
+@media (min-width:1020px){
+  .fees .wrap{grid-template-columns:320px 1fr;gap:48px;align-items:start}
+  .fees .sec-head{padding-top:8px}
+}
+
+.grid{display:grid;gap:20px}
+@media (min-width:720px){.grid.cols-2{grid-template-columns:1fr 1fr}.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);
+  transition:border-color 150ms var(--ease);
+}
+.card:hover{border-color:var(--line-strong)}
+.card h3{font-size:18px;font-weight:600}
+.card p:last-child{margin-bottom:0}
+.num-badge{
+  display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border-radius:var(--radius-xs);background:var(--teal-soft);color:var(--teal-ink);
+  font-weight:600;font-size:15px;margin-bottom:16px;font-variant-numeric:tabular-nums;
+}
+
+.tba{
+  border:1px dashed var(--line-strong);border-radius:var(--radius);padding:48px 24px;
+  text-align:center;color:var(--secondary);background:var(--card);
+  max-width:760px;margin:0 auto;
+}
+.tba .tba-title{font-size:24px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.tba p{margin:0}
+.tba p + p{margin-top:8px}
+
+/* Fee tables */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fee-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.fee-table caption{text-align:left;font-weight:600;color:var(--navy);font-size:17px;padding:0 0 12px}
+.fee-table th,.fee-table td{padding:16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.fee-table thead th{background:var(--navy);color:#fff;font-size:14px;font-weight:600}
+.fee-table tbody th{font-weight:600;color:var(--navy)}
+.fee-table .price{font-weight:600;color:var(--teal-dark);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fee-table tr:last-child td,.fee-table tr:last-child th{border-bottom:0}
+.fee-note{font-size:14px;color:var(--muted);margin-top:12px;margin-bottom:0}
+
+/* Welcome */
+.welcome-card{display:grid;gap:24px;padding:0;border:0;box-shadow:var(--shadow);overflow:hidden}
+@media (min-width:760px){.welcome-card{grid-template-columns:264px 1fr}}
+.welcome-who{
+  background:var(--navy);color:#fff;padding:32px 24px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.welcome-who img{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#fff;margin-bottom:12px;border:3px solid rgba(255,255,255,.35)}
+.welcome-who .w-name{font-weight:600;font-size:18px}
+.welcome-who .w-role{color:#9fd8d3;font-size:14px;font-weight:400}
+.welcome-card > div:last-child{padding:32px 24px}
+@media (min-width:760px){.welcome-card > div:last-child{padding:32px}}
+blockquote{margin:0;font-size:16px}
+blockquote p{margin-bottom:14px}
+.sign{font-weight:600;color:var(--navy);margin-bottom:0}
+
+/* Steps */
+.steps{counter-reset:step;list-style:none;margin:0 0 32px;padding:0;display:grid;gap:12px}
+.steps li{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 20px 68px;position:relative;
+}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:16px;top:18px;width:36px;height:36px;border-radius:var(--radius-xs);
+  background:var(--teal-soft);color:var(--teal-ink);font-weight:600;font-size:15px;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.steps b{color:var(--navy);font-weight:600}
+
+.rule-box{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:12px;padding:24px;margin-bottom:32px;
+}
+.rule-box h3{color:var(--teal-ink)}
+.rule-box ul{margin:0;padding-left:20px}
+.rule-box li{margin-bottom:8px}
+.rule-box li:last-child{margin-bottom:0}
+
+.notice{
+  background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;
+  padding:20px 24px;color:var(--warn-ink);margin-bottom:24px;
+}
+.notice b{color:#54430a;font-weight:600}
+.notice p{margin:0}
+
+/* Forms */
+form.reg{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.form-grid{display:grid;gap:16px}
+@media (min-width:720px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+label.flabel{display:block;font-weight:600;color:var(--navy);font-size:14px;margin-bottom:8px}
+label.flabel .req{color:var(--danger)}
+input[type="text"],input[type="tel"],input[type="email"],input[type="password"],input[type="search"],select,input[type="file"],textarea{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:12px 14px;min-height:48px;background:#fff;
+  transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease);
+}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(14,138,132,.3);border-color:var(--teal)}
+input[type="checkbox"]{width:20px;height:20px;flex:none;accent-color:var(--teal-dark)}
+.hint{font-size:14px;color:var(--muted);margin-top:6px;margin-bottom:0}
+.fee-live{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;font-size:15px;
+}
+.fee-live b{color:var(--teal-dark);font-weight:600}
+.form-msg{border-radius:var(--radius-sm);padding:14px 16px;margin-top:16px;display:none;font-size:15px}
+.form-msg.show{display:block}
+.form-msg.err{background:#fdecea;border:1px solid #f0b8b2;color:#7a1d16}
+.form-msg.ok{background:var(--teal-soft);border:1px solid #b5ddd9;color:var(--teal-ink)}
+
+/* Sponsorship */
+.pkg{border-top:4px solid var(--teal)}
+.pkg.diamond{border-top-color:var(--navy)}
+.pkg.gold{border-top-color:var(--gold)}
+.pkg .pkg-price{font-weight:600;color:var(--muted);font-size:14px}
+
+/* Status pills + QR pass */
+.pill{display:inline-block;padding:4px 10px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.pending{background:#fff4d6;color:#7a5b00}
+.pill.verified{background:#dcf5ef;color:var(--teal-ink)}
+.pill.rejected{background:#fdecea;color:#7a1d16}
+.pass-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.pass-card h3{color:var(--navy);margin-bottom:4px}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;max-width:300px;margin:16px auto}
+.qr-box svg,.qr-box img{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.qr-token{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;letter-spacing:.02em;word-break:break-all}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.faq-item summary{
+  cursor:pointer;font-weight:600;color:var(--navy);padding:18px 20px;min-height:48px;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:22px;color:var(--teal);font-weight:400;flex:none;line-height:1}
+.faq-item[open] summary::after{content:"–"}
+.faq-item .faq-body{padding:0 20px 20px;color:var(--ink)}
+.faq-item .faq-body p:last-child{margin-bottom:0}
+
+/* Contact */
+.contact-cards a.big-link{
+  display:flex;align-items:center;min-height:44px;font-size:20px;font-weight:600;color:var(--navy);text-decoration:none;margin:4px 0 16px;word-break:break-all;
+}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Footer */
+footer.site{background:var(--navy-deep);color:#c9d8e8;padding:64px 0 32px}
+.foot-grid{display:grid;gap:32px}
+@media (min-width:820px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr;gap:48px}}
+footer.site h3{color:#fff;font-size:15px;font-weight:600;margin-bottom:12px}
+footer.site a{color:#9fd8d3;text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+.foot-brand{display:flex;gap:16px;align-items:flex-start}
+.foot-brand img{width:64px;height:64px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.foot-brand p{margin:0;font-size:15px;line-height:1.6}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer.site ul a{color:#c9d8e8;display:inline-flex;align-items:center;padding:10px 0;min-height:44px;font-size:15px}
+footer.site ul li{font-size:15px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:14px;color:#8fa6bd}
+
+/* ---------- Admin Desk (admin.html only) ---------- */
+.admin-page-head{padding:56px 0 8px}
+.admin-page-head h1{font-size:32px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
+.admin-page-head p{color:var(--secondary);font-size:17px;max-width:720px;margin-bottom:0}
+.admin-wrap{padding:24px 0 80px}
+.admin-gate{max-width:520px;margin:0 auto}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:24px;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px}
+.admin-tabs button{padding:10px 16px;border-radius:var(--radius-xs);border:0;background:transparent;color:var(--secondary);font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.admin-tabs button.active{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,31,51,.08)}
+.admin-tabs button#adminLock{margin-left:auto;color:var(--danger)}
+table.admin{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+table.admin th,table.admin td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.admin thead th{background:var(--navy);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+table.admin tr:last-child td{border-bottom:0}
+table.admin tbody tr:hover{background:#f6f7f9}
+.table-scroll{overflow-x:auto}
+.btn-sm{padding:10px 14px;font-size:14px;border-radius:var(--radius-xs)}
+.admin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.admin-row input,.admin-row select{padding:11px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;background:#fff;min-height:44px}
+.log-list,.msg-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.log-list li,.msg-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.log-list .t,.msg-list .t{color:var(--muted);font-size:13px}
+.shot-view img{max-width:100%;border:1px solid var(--line);border-radius:12px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(7,26,51,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-card{background:#fff;border-radius:var(--radius);border-top:4px solid var(--danger);max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow-lg)}
+.modal-card h3{margin:0 0 10px;color:var(--navy);font-size:20px}
+.modal-card p{margin:0 0 20px;color:var(--secondary);line-height:1.55}
+.modal-input{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;background:#fff;margin:4px 0 16px;min-height:48px}
+.modal-err{color:var(--danger);font-weight:600;margin:0 0 16px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions .btn{flex:1 1 auto;min-height:48px;text-align:center}
+.pass-view{margin-top:20px}
+.pass-view .qr-box{margin:16px 0}
+@media (max-width:768px){
+  .admin-tabs button{flex:1 1 45%;text-align:center}
+  .admin-row{flex-direction:column;align-items:stretch}
+  .admin-row input,.admin-row select{width:100%}
+  .admin-row .btn{width:100%}
+  table.admin{min-width:760px;font-size:13px}
+  table.admin th,table.admin td{padding:10px 8px}
+}
+
+/* ---------- Mobile and tablet ---------- */
+@media (max-width:1020px){
+  .hero-grid{gap:40px}
+}
+@media (max-width:768px){
+  .wrap{padding:0 16px}
+  .header-in{padding:10px 16px}
+  section{padding:48px 0;scroll-margin-top:150px}
+  .hero{padding:48px 0}
+  .hero h1{font-size:36px}
+  .hero .theme{font-size:18px}
+  .hero p.lede{font-size:16px}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:26px}
+  .card{padding:20px}
+  .steps li{padding:18px 18px 18px 60px}
+  .steps li::before{left:14px;top:16px;width:32px;height:32px}
+  .welcome-who img{width:96px;height:96px}
+  form.reg{padding:20px}
+  .fee-table th,.fee-table td{padding:12px;font-size:14px}
+  .pass-card{padding:20px}
+  .qr-box{max-width:280px;padding:14px}
+  .contact-cards a.big-link{font-size:18px}
+  footer.site{padding:48px 0 24px}
+  .foot-grid{gap:28px}
+}
+@media (max-width:480px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .header-in{padding:8px 16px;gap:10px}
+  .brand img{width:44px;height:44px}
+  .brand .b-name{font-size:15px}
+  .brand .b-sub{font-size:12px}
+  section{padding:40px 0}
+  .hero{padding:40px 0}
+  .hero h1{font-size:32px}
+  .hero .theme{font-size:17px}
+  .hero-fact{min-width:0;flex:1 1 40%}
+  .hero-cta .btn{width:100%;text-align:center}
+  .sec-head h2{font-size:24px}
+  .card{padding:16px}
+  .steps li{padding:16px 16px 16px 56px}
+  .steps li::before{left:12px;top:14px;width:30px;height:30px}
+  .fee-table th,.fee-table td{padding:10px 8px;font-size:13px}
+  .tba{padding:32px 16px}
+  .rule-box{padding:20px}
+  .notice{padding:16px}
+  .faq-item summary{padding:16px}
+  .pass-card{padding:16px}
+  .pass-card .btn{width:100%;margin-bottom:8px}
+  .pass-preview{padding:20px}
+  .pass-preview-body{gap:16px}
+  .pass-preview-qr{width:112px}
+  .modal-card{padding:20px}
+  .modal-actions{flex-direction:column}
+  .modal-actions .btn{width:100%}
+  form.reg button[type="submit"]{width:100%}
+}
+@media print{
+  header.site,footer.site,.hero-cta{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html">
+      <img src="images/nsm-logo.png" srcset="images/nsm-logo.png 425w, images/nsm-logo@2x.png 850w" sizes="52px" alt="Nursing Student Movement logo" />
+      <span>
+        <span class="b-name">National Nurses Convention 2027</span><br />
+        <span class="b-sub">Nursing Student Movement (NSM) · Peshawar</span>
+      </span>
+    </a>
+    <a class="menu-btn" href="index.html" style="text-decoration:none">Back to website</a>
+  </div>
+</header>
+
+<main>
+<section class="admin-page-head"><div class="wrap">
+<h1>Admin Desk</h1>
+<p>For the organizing, registration, finance and gate teams only. Verify payments, issue QR passes, check people in at the entrance, back up the data and read messages — all from here.</p>
+</div></section>
+<div class="admin-wrap"><div class="wrap">
+    <div id="adminGate">
+      <h3>Enter the Admin Desk code</h3>
+      <p>The code is checked on the server. It is never shown on this page and is never saved in the website files.</p>
+      <form class="reg" id="adminLoginForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="aCode">Admin Desk code <span class="req">*</span></label>
+            <input type="password" id="aCode" autocomplete="off" placeholder="Enter the code" />
+          </div>
+        </div>
+        <div style="margin-top:16px"><button type="submit" class="btn btn-navy">Open Admin Desk</button></div>
+        <div class="form-msg" id="adminLoginMsg" role="status"></div>
+      </form>
+    </div>
+    <div id="adminDesk" style="display:none">
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="active" data-tab="tab-reg">Registrations</button>
+        <button type="button" data-tab="tab-checkin">Gate Check-in</button>
+        <button type="button" data-tab="tab-backup">Data Backup</button>
+        <button type="button" data-tab="tab-activity">Activity Log</button>
+        <button type="button" data-tab="tab-inbox">Messages</button>
+        <button type="button" id="adminLock" style="margin-left:auto">Lock Desk</button>
+      </div>
+      <div id="tab-reg">
+        <div class="admin-row">
+          <select id="regFilter">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <input type="search" id="regSearch" placeholder="Search name, code, mobile or TID" style="flex:1;min-width:200px" />
+          <button type="button" class="btn btn-teal btn-sm" id="regRefresh">Refresh</button>
+        </div>
+        <div class="table-scroll"><table class="admin" id="regTable">
+          <thead><tr><th>Code</th><th>Name</th><th>Mobile</th><th>Category</th><th>Fee</th><th>TID</th><th>Status</th><th>Entry</th><th>Actions</th></tr></thead>
+          <tbody id="regRows"><tr><td colspan="9">Loading…</td></tr></tbody>
+        </table></div>
+        <div class="admin-row" style="margin-top:12px">
+          <button type="button" class="btn btn-outline btn-sm" id="regPrev">← Previous</button>
+          <span id="regPageInfo" class="hint" style="margin:0"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="regNext">Next →</button>
+        </div>
+        <div class="shot-view" id="shotBox" style="display:none;margin-top:16px"></div>
+      </div>
+      <div id="tab-checkin" style="display:none">
+        <h3>Check in at the gate</h3>
+        <p>Find a verified participant by name or registration code, or paste the exact pass code from their QR pass. A forged, rejected or revoked pass is refused, and a pass that has already entered is flagged.</p>
+        <div class="admin-row">
+          <input type="search" id="ckSearch" placeholder="Search verified by name or code" style="flex:1;min-width:200px" />
+          <button type="button" class="btn btn-teal btn-sm" id="ckSearchBtn">Search</button>
+        </div>
+        <div class="admin-row">
+          <input type="text" id="ckPass" placeholder="Or paste the QR pass code, e.g. NNC27-0001-ABC123" style="flex:1;min-width:220px" />
+          <button type="button" class="btn btn-navy btn-sm" id="ckPassBtn">Check In by Pass Code</button>
+        </div>
+        <div class="form-msg" id="ckMsg" role="status"></div>
+        <div id="ckResults"></div>
+      </div>
+      <div id="tab-backup" style="display:none">
+        <h3>Data Backup</h3>
+        <p>Download the registrations as a CSV file for backup and offline gate lists. Every download is written to the Activity Log.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-teal" data-export="all">Download All Registrations</button>
+          <button type="button" class="btn btn-outline" data-export="verified">Verified Only</button>
+          <button type="button" class="btn btn-outline" data-export="pending">Pending Only</button>
+        </div>
+        <div class="form-msg" id="backupMsg" role="status"></div>
+      </div>
+      <div id="tab-activity" style="display:none">
+        <h3>Activity Log</h3>
+        <p>Verifications, rejections, check-ins and data exports, with time.</p>
+        <div style="margin-bottom:12px"><button type="button" class="btn btn-teal btn-sm" id="actRefresh">Refresh Log</button></div>
+        <ul class="log-list" id="actList"><li>Loading…</li></ul>
+      </div>
+      <div id="tab-inbox" style="display:none">
+        <h3>Messages</h3>
+        <p>Contact messages and sponsorship inquiries from the website.</p>
+        <div style="margin-bottom:12px"><button type="button" class="btn btn-teal btn-sm" id="inboxRefresh">Refresh Messages</button></div>
+        <ul class="msg-list" id="inboxList"><li>Loading…</li></ul>
+      </div>
+    </div>
+<div class="card pass-view" id="passView" style="display:none">
+  <h3>QR pass issued</h3>
+  <p id="passViewInfo"></p>
+  <div class="qr-box" id="passViewQr"></div>
+  <p style="text-align:center">Pass code: <span class="qr-token" id="passViewCode"></span></p>
+  <div style="text-align:center"><button type="button" class="btn btn-outline btn-sm" id="passViewClose">Close</button></div>
+</div>
+</div></div>
+  <div class="modal-backdrop" id="deleteModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <h3 id="deleteModalTitle">Delete this registration?</h3>
+      <p>Delete this registration permanently? This cannot be undone. The transaction ID and mobile number will be freed for a new registration.</p>
+      <label class="flabel" for="deleteCode">Enter the delete code to confirm <span class="req">*</span></label>
+      <input type="password" id="deleteCode" class="modal-input" placeholder="Delete code" autocomplete="off">
+      <p class="modal-err" id="deleteErr" role="alert" style="display:none"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="deleteConfirm">Delete Permanently</button>
+        <button type="button" class="btn btn-outline" id="deleteCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="images/nsm-logo.png" srcset="images/nsm-logo.png 425w, images/nsm-logo@2x.png 850w" sizes="64px" alt="Nursing Student Movement logo" />
+          <div>
+            <h3 style="margin-bottom:4px">National Nurses Convention 2027</h3>
+            <p style="margin:0">One Profession – One Voice – One Struggle<br />Organized by the Nursing Student Movement (NSM), Peshawar, Pakistan.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Admin Desk</h3>
+        <p style="font-size:15px">For the organizing, registration, finance and gate teams only.</p>
+      </div>
+      <div>
+        <h3>Official Contact</h3>
+        <ul>
+          <li>Phone / WhatsApp: <a href="tel:+923397803334">03397803334</a></li>
+          <li>Email: <a href="mailto:ru9803334@gmail.com">ru9803334@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2027 Nursing Student Movement (NSM), Peshawar, Pakistan. National Nurses Convention 2027.</div>
+  </div>
+</footer>
+
+<script src="js/qrcode.js"></script>
+<script>
+  // ---- API helpers ----
+  function apiPost(path, body) {
+    return fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'BAD_RESPONSE', message: 'The server did not answer. Please try again.' }; }); })
+      .catch(function () { return { ok: false, error: 'NETWORK', message: 'Could not reach the server. Check your connection and try again.' }; });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pill(status) { return '<span class="pill ' + esc(status) + '">' + esc(status) + '</span>'; }
+  function showMsgEl(el, kind, text) {
+    el.className = 'form-msg show ' + kind;
+    el.innerHTML = text;
+    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+
+  // ---- Admin Desk ----
+  var adminCode = '';
+  var regPage = 1;
+  var regPages = 1;
+  var adminGate = document.getElementById('adminGate');
+  var adminDesk = document.getElementById('adminDesk');
+  var adminLoginMsg = document.getElementById('adminLoginMsg');
+  // In-page delete confirm (a native confirm() is auto-dismissed by some
+  // browsers, so the delete never reached the server). The API call only
+  // fires after the user taps "Delete Permanently" in the in-page box.
+  var pendingDeleteId = null;
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    document.getElementById('deleteCode').value = '';
+    var errEl = document.getElementById('deleteErr');
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+    document.getElementById('deleteModal').style.display = 'none';
+  }
+  function showDeleteErr(msg) {
+    var errEl = document.getElementById('deleteErr');
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  }
+  document.getElementById('deleteCancel').addEventListener('click', closeDeleteModal);
+  document.getElementById('deleteModal').addEventListener('click', function (e) {
+    if (e.target === this) closeDeleteModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('deleteModal').style.display === 'flex') closeDeleteModal();
+  });
+  document.getElementById('deleteCode').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('deleteConfirm').click(); }
+  });
+  document.getElementById('deleteConfirm').addEventListener('click', function () {
+    if (!pendingDeleteId) return;
+    var code = document.getElementById('deleteCode').value;
+    if (!code) { showDeleteErr('Enter the delete code to confirm.'); return; }
+    var delId = pendingDeleteId;
+    apiPost('admin/delete', { adminCode: adminCode, deleteCode: code, id: delId }).then(function (d) {
+      if (!d.ok) {
+        if (d.error === 'BAD_DELETE_CODE') { showDeleteErr('Wrong delete code. Registration was not deleted.'); return; }
+        alert(d.message || 'Could not delete.');
+        return;
+      }
+      closeDeleteModal();
+      loadRegs(regPage);
+    });
+  });
+  document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = document.getElementById('aCode').value;
+    if (!code) { showMsgEl(adminLoginMsg, 'err', 'Enter the Admin Desk code.'); return; }
+    apiPost('admin/login', { adminCode: code }).then(function (d) {
+      if (!d.ok) {
+        showMsgEl(adminLoginMsg, 'err', '<b>Wrong code.</b> ' + esc(d.message || 'Try again, or ask the organizing team for the code.'));
+        return;
+      }
+      adminCode = code;
+      adminGate.style.display = 'none';
+      adminDesk.style.display = 'block';
+      document.getElementById('aCode').value = '';
+      loadRegs(1);
+      loadActivity();
+      loadInbox();
+    });
+  });
+  document.getElementById('adminLock').addEventListener('click', function () {
+    adminCode = '';
+    adminDesk.style.display = 'none';
+    adminGate.style.display = 'block';
+    document.getElementById('adminLoginMsg').className = 'form-msg';
+    document.getElementById('adminLoginMsg').innerHTML = '';
+  });
+  var tabBtns = document.querySelectorAll('.admin-tabs button[data-tab]');
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabBtns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      ['tab-reg', 'tab-checkin', 'tab-backup', 'tab-activity', 'tab-inbox'].forEach(function (id) {
+        document.getElementById(id).style.display = (id === b.getAttribute('data-tab')) ? 'block' : 'none';
+      });
+      if (b.getAttribute('data-tab') === 'tab-activity') loadActivity();
+      if (b.getAttribute('data-tab') === 'tab-inbox') loadInbox();
+    });
+  });
+  function loadRegs(page) {
+    regPage = page || 1;
+    var tbody = document.getElementById('regRows');
+    tbody.innerHTML = '<tr><td colspan="9">Loading…</td></tr>';
+    apiPost('admin/registrations', {
+      adminCode: adminCode,
+      status: document.getElementById('regFilter').value,
+      search: document.getElementById('regSearch').value.trim(),
+      page: regPage
+    }).then(function (d) {
+      if (!d.ok) { tbody.innerHTML = '<tr><td colspan="9">' + esc(d.message || 'Could not load registrations.') + '</td></tr>'; return; }
+      regPages = d.pages;
+      document.getElementById('regPageInfo').textContent = 'Page ' + d.page + ' of ' + d.pages + ' — ' + d.total + ' registrations';
+      if (!d.rows.length) { tbody.innerHTML = '<tr><td colspan="9">No registrations match.</td></tr>'; return; }
+      var out = '';
+      d.rows.forEach(function (r) {
+        out += '<tr><td><b>' + esc(r.regCode) + '</b></td><td>' + esc(r.fullName) + '<br><span class="hint">' + esc(r.institution) + '</span></td>' +
+          '<td>' + esc(r.mobile) + '</td><td>' + esc(r.category) + '</td><td>Rs ' + r.fee + '</td>' +
+          '<td><span class="qr-token">' + esc(r.transactionId) + '</span></td><td>' + pill(r.status) + '</td>' +
+          '<td>' + (r.checkedIn ? 'Yes' : 'No') + '</td><td style="white-space:nowrap">' +
+          (r.status !== 'verified' ? '<button type="button" class="btn btn-teal btn-sm" data-act="verify" data-id="' + r.id + '">Verify</button> ' : '') +
+          (r.status !== 'rejected' ? '<button type="button" class="btn btn-danger btn-sm" data-act="reject" data-id="' + r.id + '">Reject</button> ' : '') +
+          (r.status !== 'pending' ? '<button type="button" class="btn btn-outline btn-sm" data-act="pending" data-id="' + r.id + '">Pending</button> ' : '') +
+          '<button type="button" class="btn btn-outline btn-sm" data-act="shot" data-id="' + r.id + '">Screenshot</button> ' +
+          (r.status === 'verified' && !r.checkedIn ? '<button type="button" class="btn btn-navy btn-sm" data-act="checkin" data-id="' + r.id + '">Check In</button>' : '') +
+          '<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="' + r.id + '">Delete</button>' +
+          '</td></tr>';
+      });
+      tbody.innerHTML = out;
+    });
+  }
+  document.getElementById('regRefresh').addEventListener('click', function () { loadRegs(1); });
+  document.getElementById('regFilter').addEventListener('change', function () { loadRegs(1); });
+  var searchTimer = null;
+  document.getElementById('regSearch').addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { loadRegs(1); }, 400);
+  });
+  document.getElementById('regPrev').addEventListener('click', function () { if (regPage > 1) loadRegs(regPage - 1); });
+  document.getElementById('regNext').addEventListener('click', function () { if (regPage < regPages) loadRegs(regPage + 1); });
+  document.getElementById('regRows').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    var id = parseInt(btn.getAttribute('data-id'), 10);
+    var shotBox = document.getElementById('shotBox');
+    if (act === 'shot') {
+      shotBox.style.display = 'block';
+      shotBox.innerHTML = '<p>Loading screenshot…</p>';
+      apiPost('admin/screenshot', { adminCode: adminCode, id: id }).then(function (d) {
+        if (!d.ok) { shotBox.innerHTML = '<p>' + esc(d.message || 'No screenshot available.') + '</p>'; return; }
+        shotBox.innerHTML = '<h3>Payment screenshot</h3><img src="' + d.dataUrl + '" alt="Payment screenshot" />';
+        shotBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+      return;
+    }
+    if (act === 'checkin') {
+      apiPost('admin/checkin', { adminCode: adminCode, id: id }).then(function (d) {
+        if (!d.ok) { alert(d.message || 'Check-in failed.'); return; }
+        alert(d.fullName + ' (' + d.regCode + ') checked in.');
+        loadRegs(regPage);
+      });
+      return;
+    }
+    if (act === 'delete') {
+      pendingDeleteId = id;
+      document.getElementById('deleteCode').value = '';
+      var errEl = document.getElementById('deleteErr');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+      document.getElementById('deleteModal').style.display = 'flex';
+      document.getElementById('deleteCode').focus();
+      return;
+    }
+    var status = act === 'verify' ? 'verified' : (act === 'reject' ? 'rejected' : 'pending');
+    var note = '';
+    if (act === 'reject') { note = prompt('Reason for rejection (optional, shown in the log):') || ''; }
+    apiPost('admin/set-status', { adminCode: adminCode, id: id, status: status, note: note }).then(function (d) {
+      if (!d.ok) { alert(d.message || 'Could not update.'); return; }
+      if (d.passToken) showPassView(d.regCode, d.passToken);
+      loadRegs(regPage);
+    });
+  });
+  function loadActivity() {
+    var list = document.getElementById('actList');
+    apiPost('admin/activity', { adminCode: adminCode, limit: 100 }).then(function (d) {
+      if (!d.ok) { list.innerHTML = '<li>' + esc(d.message || 'Could not load the log.') + '</li>'; return; }
+      if (!d.entries.length) { list.innerHTML = '<li>No activity yet.</li>'; return; }
+      list.innerHTML = d.entries.map(function (en) {
+        return '<li><b>' + esc(en.action) + '</b> ' + (en.reg_code ? '· ' + esc(en.reg_code) : '') + ' — ' + esc(en.detail) + '<br><span class="t">' + esc(en.created_at) + '</span></li>';
+      }).join('');
+    });
+  }
+  document.getElementById('actRefresh').addEventListener('click', loadActivity);
+  function loadInbox() {
+    var list = document.getElementById('inboxList');
+    apiPost('admin/inbox', { adminCode: adminCode }).then(function (d) {
+      if (!d.ok) { list.innerHTML = '<li>' + esc(d.message || 'Could not load messages.') + '</li>'; return; }
+      if (!d.messages.length) { list.innerHTML = '<li>No messages yet.</li>'; return; }
+      list.innerHTML = d.messages.map(function (m) {
+        return '<li><b>' + esc(m.type) + '</b> · ' + esc(m.subject || '') + '<br>' + esc(m.name) + ' — ' + esc(m.email) + (m.organization ? ' · ' + esc(m.organization) : '') + (m.tier ? ' · ' + esc(m.tier) : '') + '<br>' + esc(m.message) + '<br><span class="t">' + esc(m.created_at) + '</span></li>';
+      }).join('');
+    });
+  }
+  document.getElementById('inboxRefresh').addEventListener('click', loadInbox);
+  document.getElementById('ckSearchBtn').addEventListener('click', function () {
+    var q = document.getElementById('ckSearch').value.trim();
+    var box = document.getElementById('ckResults');
+    var m = document.getElementById('ckMsg');
+    if (q.length < 2) { showMsgEl(m, 'err', 'Type at least 2 characters to search.'); return; }
+    apiPost('admin/checkin-search', { adminCode: adminCode, query: q }).then(function (d) {
+      if (!d.ok) { showMsgEl(m, 'err', esc(d.message || 'Search failed.')); return; }
+      if (!d.rows.length) { box.innerHTML = '<p>No verified registration matches.</p>'; return; }
+      m.className = 'form-msg';
+      m.innerHTML = '';
+      box.innerHTML = d.rows.map(function (r) {
+        return '<div class="card" style="margin-bottom:10px"><b>' + esc(r.fullName) + '</b> · ' + esc(r.regCode) + ' · ' + esc(r.category) + ' · ' + (r.checkedIn ? '<b>Already checked in</b>' : 'Not yet checked in') +
+          (r.checkedIn ? '' : ' <button type="button" class="btn btn-navy btn-sm" data-ck="' + r.id + '">Check In</button>') + '</div>';
+      }).join('');
+    });
+  });
+  document.getElementById('ckResults').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-ck]');
+    if (!btn) return;
+    var id = parseInt(btn.getAttribute('data-ck'), 10);
+    var m = document.getElementById('ckMsg');
+    apiPost('admin/checkin', { adminCode: adminCode, id: id }).then(function (d) {
+      if (!d.ok) { showMsgEl(m, 'err', '<b>Entry refused.</b> ' + esc(d.message || '')); return; }
+      showMsgEl(m, 'ok', '<b>Checked in:</b> ' + esc(d.fullName) + ' (' + esc(d.regCode) + ').');
+      document.getElementById('ckSearchBtn').click();
+    });
+  });
+  document.getElementById('ckPassBtn').addEventListener('click', function () {
+    var t = document.getElementById('ckPass').value.trim();
+    var m = document.getElementById('ckMsg');
+    if (t.length < 8) { showMsgEl(m, 'err', 'Paste the full pass code from the QR pass.'); return; }
+    apiPost('admin/checkin-bypass', { adminCode: adminCode, passText: t }).then(function (d) {
+      if (!d.ok) { showMsgEl(m, 'err', '<b>Entry refused.</b> ' + esc(d.message || '')); return; }
+      showMsgEl(m, 'ok', '<b>Checked in:</b> ' + esc(d.fullName) + ' (' + esc(d.regCode) + ').');
+    });
+  });
+  document.querySelectorAll('[data-export]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var st = b.getAttribute('data-export');
+      var m = document.getElementById('backupMsg');
+      showMsgEl(m, 'ok', 'Preparing the CSV backup…');
+      apiPost('admin/export', { adminCode: adminCode, status: st }).then(function (d) {
+        if (!d.ok) { showMsgEl(m, 'err', esc(d.message || 'Export failed.')); return; }
+        var blob = new Blob([d.csv], { type: 'text/csv' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'nnc2027-registrations-' + st + '.csv';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        showMsgEl(m, 'ok', '<b>Downloaded.</b> ' + d.count + ' registrations (' + esc(d.status) + '). The download was written to the Activity Log.');
+      });
+    });
+  });
+  // ---- QR pass view (shown when a verification issues a pass) ----
+  function showPassView(regCode, token) {
+    var box = document.getElementById('passView');
+    document.getElementById('passViewInfo').innerHTML =
+      'QR pass issued for <b>' + esc(regCode) + '</b>. Show this pass to the participant, or check it in from the Gate Check-in tab.';
+    document.getElementById('passViewCode').textContent = token;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(token);
+      qr.make();
+      document.getElementById('passViewQr').innerHTML = qr.createSvgTag(4, 4);
+    } catch (err) {
+      document.getElementById('passViewQr').innerHTML = '<p>Pass code: <span class="qr-token">' + esc(token) + '</span></p>';
+    }
+    box.style.display = 'block';
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  document.getElementById('passViewClose').addEventListener('click', function () {
+    document.getElementById('passView').style.display = 'none';
+  });
+
+</script>
+</body>
+</html>

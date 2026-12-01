@@ -19,7 +19,7 @@ Live site: https://nnc2027.pages.dev/
 - **Check Your Registration & QR Pass.** Participants check their status
   with registration code + mobile. The QR pass appears only after
   verification, and is drawn in the browser from the pass token.
-- **Admin Desk.** Server-side code (never in this repo). Verify / reject /
+- **Admin Desk** (on `admin.html`, not linked from the public site). Server-side code (never in this repo). Verify / reject /
   back to pending, view payment screenshots, entrance check-in (by search
   or by QR pass code — forged, rejected or revoked passes are refused and
   double entry is flagged), permanently delete a registration (with a
@@ -30,10 +30,16 @@ Live site: https://nnc2027.pages.dev/
 
 ## Files
 
-- `index.html` — the whole public website: Home, About, Welcome Messages,
+- `index.html` — the public website: Home, About, Welcome Messages,
   Agenda & Themes, Speakers & Guests, Registration, Check Registration &
   QR Pass, Programme / Schedule, Organizing Committee, Sponsorship,
-  Gallery & Media, FAQs, Contact, Admin Desk.
+  Gallery & Media, FAQs, Contact. No Admin Desk content anywhere in it.
+- `admin.html` — the Admin Desk on its own page, reached only by its direct
+  URL (`/admin.html`). It is not linked from the public site. Same Admin
+  Desk as before: login, registrations, verify / reject, gate check-in,
+  QR pass view, CSV backup, Activity Log, messages, screenshots, delete
+  (needs the separate delete code).
+- `images/nsm-logo.png` (+ `images/nsm-logo@2x.png`) — the NSM logo.
 - `js/qrcode.js` — QR code library (MIT, Kazuhiko Arase), used in the
   browser to draw a participant's QR pass.
 - `functions/api/[[path]].js` — the whole backend (Cloudflare Pages

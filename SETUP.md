@@ -59,14 +59,18 @@ Then test on the live site:
    (NNC27-0001 …). The site starts empty — delete the test row from the
    Admin Desk afterwards, or reject it.
 2. Register again with the **same** transaction ID → it must be refused.
-3. Admin Desk → verify the first registration → the QR pass appears in
-   “Check Your Registration & QR Pass”.
+3. Open the Admin Desk at `https://nnc2027.pages.dev/admin.html` (it is not
+   linked from the public site) and verify the first registration → the QR
+   pass appears in “Check Your Registration & QR Pass”.
 4. Admin Desk → Check-in → check the person in → checking in again must
    say “already entered”.
 
 ## What is where
 
 - `index.html` — the whole public website (plain HTML/CSS/JavaScript, no React).
+- `admin.html` — the Admin Desk on its own page, reached only by its direct
+  URL (`https://nnc2027.pages.dev/admin.html`). It is not linked from the
+  public site.
 - `js/qrcode.js` — QR code library (MIT, Kazuhiko Arase), used only in the
   browser to draw a participant's QR pass from their pass token.
 - `functions/api/[[path]].js` — the whole backend: registration, lookup,
