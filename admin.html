@@ -529,7 +529,7 @@ table.admin tbody tr:hover{background:#f6f7f9}
           <button type="button" class="btn btn-teal btn-sm" id="ckSearchBtn">Search</button>
         </div>
         <div class="admin-row">
-          <input type="text" id="ckPass" placeholder="Or paste the QR pass code, e.g. NNC27-0001-ABC123" style="flex:1;min-width:220px" />
+          <input type="text" id="ckPass" placeholder="Or paste the QR pass code, e.g. NNC27-XXXX-XXXXXX" style="flex:1;min-width:220px" />
           <button type="button" class="btn btn-navy btn-sm" id="ckPassBtn">Check In by Pass Code</button>
         </div>
         <div class="form-msg" id="ckMsg" role="status"></div>
@@ -606,7 +606,7 @@ table.admin tbody tr:hover{background:#f6f7f9}
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">© 2027 Nursing Student Movement (NSM), Peshawar, Pakistan. National Nurses Convention 2027.</div>
+    <div class="foot-bottom">© 2026 Nursing Student Movement (NSM), Peshawar, Pakistan. National Nurses Convention 2027.</div>
   </div>
 </footer>
 
@@ -764,7 +764,11 @@ table.admin tbody tr:hover{background:#f6f7f9}
       shotBox.innerHTML = '<p>Loading screenshot…</p>';
       apiPost('admin/screenshot', { adminCode: adminCode, id: id }).then(function (d) {
         if (!d.ok) { shotBox.innerHTML = '<p>' + esc(d.message || 'No screenshot available.') + '</p>'; return; }
-        shotBox.innerHTML = '<h3>Payment screenshot</h3><img src="' + d.dataUrl + '" alt="Payment screenshot" />';
+        shotBox.innerHTML = '<h3>Payment screenshot</h3>';
+        var shotImg = document.createElement('img');
+        shotImg.src = d.dataUrl;
+        shotImg.alt = 'Payment screenshot';
+        shotBox.appendChild(shotImg);
         shotBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
       return;

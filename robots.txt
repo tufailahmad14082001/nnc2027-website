@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nnc2027.pages.dev/sitemap.xml
